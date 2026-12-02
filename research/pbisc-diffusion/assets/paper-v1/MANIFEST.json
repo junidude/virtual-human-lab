@@ -1,0 +1,51 @@
+{
+ "schema": "vhl.pbisc-paper.manifest.v1",
+ "sources": {
+  "figure-pdf": {
+   "file": "PBISC-Diffusion.pdf",
+   "sha256": "f7d06a3e068869faf67eec524ea8cd37021c6ae93746ad8cd22c462e539858b7"
+  },
+  "frame-map": {
+   "file": "FRAME_MAP.json",
+   "sha256": "648ada729c9300926eb62c0da4d12f9e2c4f59c562f265a31414d01aa7884485"
+  },
+  "word": {
+   "file": "PBISC-Diffusion_EN.docx",
+   "sha256": "f7d76660379dd481273a654df91b239488bad4ddb8a48ede81ce3e31658e8fcb"
+  }
+ },
+ "tables": "PBISC-data paper-data/2026-11-28/tables (Hugging Face junidude14/PBISC-data)",
+ "files": {
+  "figures/ed1.webp": "65b6f52d9f1f9ab23f81ba4e25a578d0b2f8975ea85a59999a037c57f001d743",
+  "figures/ed10.webp": "2e368df5eb4e90d68e7d885360eceaf57e5a88ad39f34ed0f59fe67fa6d84c22",
+  "figures/ed2.webp": "197d0cda280be6f759682ce916b806b0b52b9b8ac9d9449cc51a84b59f7eb2d8",
+  "figures/ed3.webp": "bbe4176b0606e59e906aa072c758828e3c02a0ba3a0188f2d2e61304ab131de3",
+  "figures/ed4.webp": "799fc4da9de7a5fcbd13928848ca471e2175273d4ea6ff359f57134e093e1185",
+  "figures/ed5.webp": "d8c482c1a13e8e1a87381348d1bbfc3b498e5799c17db4617e0b27497697af11",
+  "figures/ed6.webp": "3047cb607a7ee9d391d774e7cb6cefb01a03c4c911572aed2aa4b549116660dd",
+  "figures/ed7.webp": "aa2ce939e4d5c15c2ae49db425a045563ac1b6d6896bcd945502f928f47e70d7",
+  "figures/ed8.webp": "954d77eb002cd946f1cc80081d2058ab1cd8ab2d3a412307d07e99ff6337671b",
+  "figures/ed9.webp": "9610647ed91be36b2876f960632f8e53cd7e0e42baf34be6758744f230c98e4d",
+  "figures/fig1.webp": "5a743035701ef841313a9ddab9bd0582a5e176ae249cc10965252ad2f800082a",
+  "figures/fig1a.webp": "0ddbc36a5ebfff747e48c921e8628d548c9fbc7f8eaa9ef0ee4c52542a248ec5",
+  "figures/fig2.webp": "30a2f638462a3226e1e1f94af009ac8146464f177c7f1e5398876d3ba1707dc0",
+  "figures/fig3.webp": "ec8359d7d81545b8e1072205b33f8a2a6c72f203b8d435d5751db3d877ec082d",
+  "figures/fig4.webp": "501578cc823ae398a385ece931e6ab3171efc8b2b6174a31056daa1cd9c0cc8f",
+  "figures/fig5.webp": "a7831a54620d13c5fd4e1b5709da8742c8d36d4c50855116dca40640217d95f9",
+  "figures/fig6.webp": "1fb19c71462f9d75a626fb7d70abbd7adcc2284da32e79fa824e857af10def0d",
+  "figures/sfig1.webp": "277cf7e57884f03d3713781142404f2dd68ee4f73cec10a285c42e9a09e236a3",
+  "figures/sfig2.webp": "9b03435ba6986a2f93bb5ddcf792e8fde01319180ca2c83ae5f969bfd7c97200",
+  "figures/sfig3.webp": "943fc7e8e40b52a0c885fe36a8555a46a9ddca8d6e36b5af72c43c6d9235fa86",
+  "figures/sfig4.webp": "d05433156f315dbc06f5d5cf50c71427761a5006f8f90c603bb51af29c50b59d",
+  "figures/sfig5.webp": "40c64014ce10a16d3b72b658ebcdc0b6f740ffebb79b2127d757ce69ecb388bd",
+  "figures/sfig6.webp": "9cc0c438da1d6e6a55af325c7b37836248c672e713f398d657dae18a918c95f2",
+  "figures.json": "cb9b38b87e50d06ab504d14a79b17e8b82627ff307ff2de6f4e9c8e193417233",
+  "rare.json": "c280e8f077ee6b9b9badc2e956e738a210dc24b148697c8529d2f5b50f6b0ea3",
+  "reconstruction.json": "a495c466b2f23ae832ba087750e1b77ff6f08970bb2b4597551b2f56040a7768",
+  "severity.json": "63b7b0b71ba30004cbdfd9028914578f83e37996fb6fc910cad24ff9e3bba4c4"
+ },
+ "cover": {
+  "file": "assets/manuscript-previews/pbisc-diffusion-cover.jpg",
+  "sha256": "07f85c655f0577635c805f4a06ec9c063c2c2141f3725f484aa0c92d59a5ff89"
+ }
+}

@@ -14,7 +14,7 @@ Then open `http://localhost:4173`.
 
 - `/` and `/ko/` — English and Korean home pages
 - `/research/` and `/research/ko/` — PBISC, Transcriptome Models, RNA-LLM and case2RL
-- `/research/pbisc-diffusion/` and `/research/pbisc-diffusion/ko/` — recorded diffusion sampling video with fixed PCA and UMAP views
+- `/research/pbisc-diffusion/` and `/research/pbisc-diffusion/ko/` — PBiSC, the submitted manuscript: its three stages, recorded denoising runs, interactive results for Figures 2, 5 and 6, and every figure with its panel letters and legend
 - `/research/pbisc-diffusion/one-cell/` and its `/ko/` page — interactive step-by-step view of one generated cell
 - `/research/transcriptome-models/` and its `/ko/` page — explore six single-cell and four bulk RNA training recipes, then compare checkpoint LogME, final model ranks and expression tests
 - `/research/talk/` and `/research/talk/ko/` — TALK playground: recorded RNA-LLM answers for real cells (data from `python tools/make_talk_demo.py`)
@@ -71,6 +71,21 @@ This uses software Chromium (`/snap/bin/chromium`) and CPU libx264, four encoder
 The output contains MP4s, posters, PNG/PDF keyframes and a manifest with source/code hashes.
 Use a new output directory; existing videos are never overwritten. Update both language pages
 after checking decoded playback and data parity. Original recordings and methods stay archived.
+
+The PBiSC page (`research/pbisc-diffusion/`, `paper.js`, `paper.css`) reads `assets/paper-v1/`, which
+`tools/make_pbisc_paper.py` builds from the manuscript's own files: the figure PDF and its page map, the Word file
+(legends with superscripts, subscripts and equations) and the source tables of the public PBISC-data release
+(`paper-data/2026-11-28/tables`). It renders all 22 figure pages, finds their bold panel letters, splits each legend
+by panel group and writes three chart files (Figure 2k–p, Figure 5a,b and Figure 6). Every run checks the values
+against the manuscript text (for example coverage 0.974 / 0.883 / 0.087, 25 of 27 rare states, 9 versus 18
+severity-linked fractions) and stops if one differs. It also writes the Figure 1 cover of the manuscript card on
+`/papers/`. Figures and legends stay in English on the Korean page, as in the manuscript.
+
+```bash
+uv run --with pymupdf --with pillow --with lxml python tools/make_pbisc_paper.py \
+  --figure-pdf PBISC-Diffusion.pdf --frame-map FRAME_MAP.json --word PBISC-Diffusion_EN.docx \
+  --tables paper-data/2026-11-28/tables --out research/pbisc-diffusion/assets/paper-v1
+```
 
 The case2RL explorer exports only the project's explicitly publishable synthetic fixture and
 saved synthetic audit samples. Refresh it with

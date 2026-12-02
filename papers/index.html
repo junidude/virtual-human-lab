@@ -40,12 +40,13 @@
     <main id="main">
       <section class="page-head" aria-labelledby="papers-title">
         <h1 id="papers-title">Papers</h1>
-        <p>Three manuscripts are under peer review. Researchers can request a private copy.</p>
+        <p>Four manuscripts are submitted or under peer review. Researchers can request a private copy.</p>
         <div class="btn-group"><button class="btn btn-primary" type="button" data-paper-request="General manuscript request">Request a private copy</button></div>
       </section>
 
       <section class="section section-tight papers" aria-label="Papers">
-        <article class="paper" id="pbisc">
+        <article class="paper" id="pbisc-diffusion"><figure class="paper-cover"><img src="/assets/manuscript-previews/pbisc-diffusion-cover.jpg?v=20261203-1" alt="Figure 1 of the PBiSC manuscript" width="757" height="980"><figcaption>Figure 1</figcaption></figure><div><span class="status">Submitted · December 2026</span><h2>PBiSC: a diffusion model for label-free generation of single-cell profiles from bulk blood RNA-seq</h2><p>Pretrained on 33 million blood cells and adapted with paired data from five donors per cohort, PBiSC generates single-cell profiles from bulk RNA-seq without cell-type labels or proportions. <a class="link" href="/research/pbisc-diffusion/">Explore the results</a></p><button class="btn btn-primary" type="button" data-paper-request="PBiSC: a diffusion model for label-free generation of single-cell profiles from bulk blood RNA-seq" aria-label="Request a private copy of PBiSC">Request a private copy</button></div></article>
+          <article class="paper" id="pbisc">
           <figure class="paper-cover"><img src="/assets/manuscript-previews/pbisc-preview.jpg?v=20260814-3" alt="Blurred preview of the PBISC manuscript’s first page" width="757" height="980"><figcaption>Blurred preview</figcaption></figure>
           <div>
             <span class="status">Under review · BIBM full paper</span>
@@ -90,8 +91,8 @@
             <label class="form-wide">Professional profile or website <span>(optional)</span><input name="profile" type="url" autocomplete="url" placeholder="https://"></label>
             <label class="form-wide">Manuscript
               <select name="paper" required>
-                <option value="General manuscript request">General inquiry</option>
-                <option value="PBISC: reference-free single-cell-resolution deconvolution of PBMC bulk RNA-seq">PBISC</option>
+                <option value="General manuscript request">General inquiry</option><option value="PBiSC: a diffusion model for label-free generation of single-cell profiles from bulk blood RNA-seq">PBiSC</option>
+                <option value="PBISC: reference-free single-cell-resolution deconvolution of PBMC bulk RNA-seq">PBISC (BIBM)</option>
                 <option value="Transcriptome Models">Transcriptome Models</option>
                 <option value="RNA-LLM: transcriptomes as one language-model token">RNA-LLM</option>
               </select>

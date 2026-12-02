@@ -3,16 +3,16 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Inside PBISC Diffusion | Virtual Human Lab</title>
-    <meta name="description" content="Explore 50 recorded PBISC-Diffusion steps: cell maps, one-cell expression and SLE–HC gene differences.">
-    <meta property="og:title" content="Inside PBISC Diffusion | Virtual Human Lab">
-    <meta property="og:description" content="Explore 50 recorded PBISC-Diffusion steps: cell maps, one-cell expression and SLE–HC gene differences.">
+    <title>PBiSC | Virtual Human Lab</title>
+    <meta name="description" content="PBiSC generates single-cell RNA profiles from one bulk blood sample. Explore how it works, its results and every figure of the manuscript.">
+    <meta property="og:title" content="PBiSC | Virtual Human Lab">
+    <meta property="og:description" content="PBiSC generates single-cell RNA profiles from one bulk blood sample. Explore how it works, its results and every figure of the manuscript.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.virtualhumanlab.com/research/pbisc-diffusion/">
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="ko_KR">
     <meta property="og:image" content="https://www.virtualhumanlab.com/research/pbisc-diffusion/assets/recordings-white-4k-20260922/cells-poster.png">
-    <meta property="og:image:alt" content="PBISC-Diffusion sampling trajectory in PCA and UMAP">
+    <meta property="og:image:alt" content="PBiSC denoising trajectory in PCA and UMAP">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="https://www.virtualhumanlab.com/research/pbisc-diffusion/">
     <link rel="alternate" hreflang="en" href="https://www.virtualhumanlab.com/research/pbisc-diffusion/">
@@ -26,6 +26,7 @@
     <link rel="stylesheet" href="/research/pbisc-diffusion/trajectory.css?v=20260922-recordings-7e8d80b6a2">
     <link rel="stylesheet" href="/research/pbisc-diffusion/interactive-figures.css?v=20260920-1">
     <link rel="stylesheet" href="/research/architecture/architecture.css?v=20260921-1">
+    <link rel="stylesheet" href="/research/pbisc-diffusion/paper.css?v=20261203-1">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -40,13 +41,22 @@
         </div>
       </div>
     </header>
-    <main id="main">
-      <section class="page-head" aria-labelledby="trajectory-title"><a class="back" href="/research/#pbisc">← Research</a><h1 id="trajectory-title">PBISC-Diffusion</h1><p>Noise → Cells → Genes</p><p class="meta">ctx2048 · E12 · EMA · Pseudobulk → 50 steps</p></section>
+    <main id="main" class="pp">
+      <section class="page-head pp-head" aria-labelledby="pp-title"><a class="back" href="/research/#pbisc">← Research</a><h1 id="pp-title">PBiSC</h1><p>Generate single-cell RNA profiles from one bulk blood sample, without cell-type labels or proportions.</p><p class="pp-status">PBMC bulk to immune Single-Cells · Manuscript submitted, December 2026</p><div class="btn-group"><a class="btn btn-primary" href="/papers/#pbisc-diffusion">Request the manuscript</a><a class="btn btn-secondary" href="https://github.com/junidude/PBISC">Code ↗</a><a class="btn btn-secondary" href="https://huggingface.co/datasets/junidude14/PBISC-data/tree/99e64f53ad10293e4676f0ff12adfcd2b14d4445">Data ↗</a><a class="btn btn-secondary" href="https://huggingface.co/junidude14/PBISC">Model ↗</a></div></section>
 
-      <nav class="trajectory-tabs" aria-label="Explore the run"><a href="#architecture">Architecture</a><a href="#sampling">01 / Cells</a><a href="#single-cell">02 / One cell</a><a href="#volcano">03 / Genes</a><a href="#methods-title">Methods</a></nav>
+      <div class="pp-stats"><a class="pp-stat" href="#how"><strong>33.1M</strong><span>PBMCs in pretraining, from 22 public single-cell datasets</span></a><a class="pp-stat" href="#adapt"><strong>5</strong><span>paired donors adapt PBiSC to the measured bulk of a new cohort</span></a><a class="pp-stat" href="#rare"><strong>25 / 27</strong><span>prespecified rare immune states generated from bulk-only samples</span></a><a class="pp-stat" href="#severity"><strong>9 → 18</strong><span>cell populations linked to COVID-19 severity after adding generated profiles</span></a></div>
+
+      <nav class="trajectory-tabs" aria-label="On this page"><a href="#how">How it works</a><a href="#sampling">Watch it generate</a><a href="#adapt">Five donors</a><a href="#patients">Patients</a><a href="#rare">Rare states</a><a href="#severity">Severity</a><a href="#figures">All figures</a><a href="#data">Data &amp; code</a></nav>
+
+      <section class="trajectory-study" id="how" aria-labelledby="how-title">
+        <div class="trajectory-study-head"><div><p class="section-label">Figure 1a</p><h2 id="how-title">One model, three stages</h2></div></div>
+        <p class="pp-lede">PBiSC is a diffusion model. Guided by one bulk RNA profile, it turns random noise into single cells. For every gene, the network predicts whether it is detected and how strongly it is expressed.</p>
+        <div class="pp-stages" data-pp-stages><div class="pp-stage-art"><div class="pp-stage-inner"><img src="/research/pbisc-diffusion/assets/paper-v1/figures/fig1a.webp" width="2400" height="648" alt="Figure 1a: learn from single-cell groups, adapt with paired references, generate for a bulk-only sample" decoding="async"></div></div><div class="pp-stage-cards"><button type="button" class="pp-stage-card" aria-pressed="false"><b>1 · Learn</b><span>Cells of one sample are summed into a pseudobulk, and PBiSC learns to denoise each of those cells given it. Pretraining used 33.1 million PBMCs from 5,232 samples and 2,572 donors.</span></button><button type="button" class="pp-stage-card" aria-pressed="false"><b>2 · Adapt</b><span>Measured bulk RNA-seq differs from pseudobulk. Paired bulk and single-cell profiles from five donors of a cohort adapt the model with low-rank adaptation (LoRA).</span></button><button type="button" class="pp-stage-card" aria-pressed="false"><b>3 · Generate</b><span>For a sample with bulk RNA-seq only, independent noise draws under its bulk profile give distinct cells. The paper generates 4,000 cells per sample.</span></button></div></div>
+        <a class="pp-figlink" href="#fig1" data-fig="fig1">Figure 1 in the explorer →</a>
+      </section>
 
       <section class="architecture" id="architecture" data-architecture="diffusion" aria-labelledby="architecture-title">
-        <div class="architecture-head"><div><p class="arch-eyebrow">Architecture · Figure 1</p><h2 id="architecture-title">From bulk to cells</h2></div><a href="#sampling">Explore the run ↓</a></div>
+        <div class="architecture-head"><div><p class="arch-eyebrow">Figure 1b</p><h2 id="architecture-title">Inside the denoiser</h2></div><a href="#sampling">Watch it generate ↓</a></div>
         <div class="architecture-card">
           <div class="architecture-visual"><p class="arch-fallback">Pseudobulk → conditioned denoiser ↻ → generated cells</p></div>
           <p class="arch-status" role="status">Loading the diagram…</p>
@@ -55,7 +65,8 @@
       </section>
 
       <section class="trajectory-study" id="sampling" aria-labelledby="sampling-title">
-        <div class="trajectory-study-head"><div><p class="section-label">01 / Cell maps</p><h2 id="sampling-title">4,096 cells</h2></div><div class="trajectory-badges"><span>Generated · 4,096</span><span>Ground truth · 4,362</span><span>PBMC5 + Other</span></div></div>
+        <div class="trajectory-study-head"><div><p class="section-label">Figure 1g · Recorded run</p><h2 id="sampling-title">From noise to 4,096 cells</h2></div><div class="trajectory-badges"><span>Generated · 4,096</span><span>Ground truth · 4,362</span><span>PBMC5 + Other</span></div></div>
+        <p class="pp-lede">This recorded run starts from one donor’s pseudobulk and is the one illustrated in Fig. 1g. Step through the 50 denoising steps: generated cells separate into groups that overlap measured T cells, B cells and monocytes.</p>
         <div class="pbx" data-kind="cells" data-manifest="/research/pbisc-diffusion/assets/interactive-v1/manifest.json"><p class="trajectory-short-note" role="status">Loading…</p></div>
         <noscript><p class="trajectory-short-note">Enable JavaScript to explore each step, or open the recording below.</p></noscript>
         <details class="trajectory-archive" id="sampling-recording"><summary>Recording & downloads</summary>
@@ -72,7 +83,7 @@
       </section>
 
       <section class="trajectory-study" id="single-cell" aria-labelledby="single-cell-title">
-        <div class="trajectory-study-head"><div><p class="section-label">02 / Noise → Expression</p><h2 id="single-cell-title">One cell</h2></div><div class="trajectory-badges"><span>Monocyte · 1 cell</span><span>2,980 genes</span><span>Ground truth · Nearest single cell</span></div></div>
+        <div class="trajectory-study-head"><div><p class="section-label">Recorded run · One cell</p><h2 id="single-cell-title">One cell, gene by gene</h2></div><div class="trajectory-badges"><span>Monocyte · 1 cell</span><span>2,980 genes</span><span>Ground truth · Nearest single cell</span></div></div>
         <div class="pbx" data-kind="single" data-manifest="/research/pbisc-diffusion/assets/interactive-v1/manifest.json"><p class="trajectory-short-note" role="status">Loading…</p></div>
         <noscript><p class="trajectory-short-note">Enable JavaScript to explore each step, or open the recording below.</p></noscript>
         <div class="trajectory-study-link trajectory-links"><a href="/research/pbisc-diffusion/one-cell/#monocyte">Explore by cell type →</a></div>
@@ -89,30 +100,54 @@
         </details>
       </section>
 
-      <section class="trajectory-study" id="volcano" aria-labelledby="volcano-title">
-        <div class="trajectory-study-head"><div><p class="section-label">03 / Donor-level DEG</p><h2 id="volcano-title">SLE vs HC</h2></div><div class="trajectory-badges"><span>HC · 12 donors</span><span>SLE · 30 donors</span><span>IFNα · 61 genes</span></div></div>
-        <div class="pbx" data-kind="volcano" data-manifest="/research/pbisc-diffusion/assets/interactive-v1/manifest.json"><p class="trajectory-short-note" role="status">Loading…</p></div>
-        <noscript><p class="trajectory-short-note">Enable JavaScript to explore each step, or open the recording below.</p></noscript>
-        <details class="trajectory-archive" id="volcano-recording"><summary>Recording & downloads</summary>
-          <figure class="trajectory-player">
-            <video controls playsinline preload="none" poster="/research/pbisc-diffusion/assets/recordings-white-4k-20260922/volcano-poster.png" aria-label="Recorded SLE–HC gene differences and fixed real-sample DEG; HC higher in blue, SLE higher in red" aria-describedby="volcano-caption">
-              <source src="/research/pbisc-diffusion/assets/recordings-white-4k-20260922/volcano-4k.mp4" type="video/mp4">
-              <p><a href="/research/pbisc-diffusion/assets/recordings-white-4k-20260922/volcano-4k.mp4">Download MP4</a></p>
-            </video>
-            <figcaption id="volcano-caption"><p>63,000 generated cells · One dot = one gene</p><div class="trajectory-links"><a href="/research/pbisc-diffusion/assets/recordings-white-4k-20260922/volcano-4k.mp4" download>4K MP4 ↗</a></div></figcaption>
-          </figure>
-          <figure class="trajectory-comparison"><a href="/research/pbisc-diffusion/assets/recordings-white-4k-20260922/volcano-keyframes.png"><img src="/research/pbisc-diffusion/assets/recordings-white-4k-20260922/volcano-keyframes.png" alt="Recorded SLE–HC gene differences and fixed real-sample DEG; HC higher in blue, SLE higher in red" loading="lazy" decoding="async"></a><figcaption>Selected steps · Ground truth inset</figcaption></figure>
-          <div class="trajectory-links"><a href="/research/pbisc-diffusion/assets/recordings-white-4k-20260922/volcano-keyframes.png">PNG ↗</a><a href="/research/pbisc-diffusion/assets/recordings-white-4k-20260922/volcano-keyframes.pdf" download>PDF ↗</a><a href="/research/pbisc-diffusion/assets/volcano-groundtruth/volcano-stats.csv.gz">Gene statistics · CSV.gz ↗</a><a href="/research/pbisc-diffusion/assets/volcano-groundtruth/volcano-methods.json">Methods · JSON ↗</a></div>
-        </details>
+      <section class="trajectory-study" id="adapt" aria-labelledby="adapt-title">
+        <div class="trajectory-study-head"><div><p class="section-label">Figure 2</p><h2 id="adapt-title">Five paired donors are enough</h2></div></div>
+        <p class="pp-lede">PBiSC was pretrained on pseudobulk, but cohorts measure bulk RNA-seq. We compared two ways to use a few paired donors: LoRA updates the model, and input calibration rescales the bulk profile. scSemiProfiler received the same donors.</p>
+        <p class="pp-lede">In 107 healthy ImMicro donors held out in five folds, LoRA gave the most realistic cells, and more reference donors added little.</p>
+        <div class="pp-card" data-pp-recon></div>
+        <p class="pp-note">With five donors, coverage was 0.974 for LoRA, 0.883 for input calibration and 0.087 for scSemiProfiler. scSemiProfiler’s low coverage partly reflects its output processing (fixed-depth scaling and a low-value cutoff).</p>
+        <a class="pp-figlink" href="#fig2" data-fig="fig2">Figure 2 in the explorer →</a>
       </section>
 
-      <section class="trajectory-methods trajectory-methods-compact" aria-labelledby="methods-title">
-        <h2 id="methods-title">Methods & data</h2>
-        <details class="trajectory-method-downloads"><summary>Recording metadata · Statistics · Downloads</summary>
-          <div class="trajectory-badges"><span>Disease contrast · SLE vs HC</span><span>IFNα set · 61 / 97 genes measured</span><span>≥20 cells / donor / type · ≥5 donors / group</span><span>Other · Insufficient donors</span></div>
-          <div class="trajectory-links"><a href="/research/pbisc-diffusion/assets/recordings-white-4k-20260922/render-manifest.json">4K recording · JSON ↗</a><a href="/research/pbisc-diffusion/assets/interactive-v1/manifest.json">Interactive data · JSON ↗</a><a href="/research/pbisc-diffusion/assets/v3/methods.json">Sampling metadata (JSON) ↗</a><a href="/research/pbisc-diffusion/assets/single-cell-v1/single-cell-methods.json">One-cell methods (JSON) ↗</a><a href="/research/pbisc-diffusion/assets/volcano-groundtruth/volcano-methods.json">Volcano methods (JSON) ↗</a><a href="/research/pbisc-diffusion/assets/volcano-groundtruth/volcano-stats.csv.gz">Gene statistics (CSV.gz) ↗</a><a href="/research/pbisc-diffusion/assets/volcano-groundtruth/volcano-endpoint-diagnostics.csv">Endpoint diagnostics (CSV) ↗</a><a href="/research/pbisc-diffusion/assets/v2/diffusion-trajectory.mp4">Previous recording (v2) ↗</a></div>
-        </details>
-        <p class="trajectory-gene-source"><a href="https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/HALLMARK_INTERFERON_ALPHA_RESPONSE.html">MSigDB · HALLMARK_INTERFERON_ALPHA_RESPONSE</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+      <section class="trajectory-study" id="patients" aria-labelledby="patients-title">
+        <div class="trajectory-study-head"><div><p class="section-label">Figures 3 and 4</p><h2 id="patients-title">Patients with sepsis and COVID-19</h2></div></div>
+        <p class="pp-lede">Two patient cohorts have paired bulk and single-cell data. PBiSC was adapted with five paired donors per cohort and compared with scSemiProfiler on the same donors.</p>
+        <div class="pp-results"><div class="pp-card"><h3>Held-out paired samples</h3><p class="pp-sub">Figure 3 · three selections of five reference donors</p><ul><li><strong>0.974</strong><span>mean-expression correlation in sepsis (0.972 in COVID-19), against 0.953 and 0.969 for scSemiProfiler</span></li><li><strong>1.51</strong><span>mixing with measured cells, iLISI (1.44 in COVID-19), against 1.00 for scSemiProfiler</span></li><li><strong>8 / 8</strong><span>lineage comparisons with higher DEG recall and F1 than scSemiProfiler; precision was lower in several</span></li><li><strong>0.477</strong><span>composition L1 in sepsis, against 0.580 for CIBERSORTx and 0.701 for BayesPrism</span></li></ul><a class="pp-figlink" href="#fig3" data-fig="fig3">Figure 3 in the explorer →</a></div><div class="pp-card"><h3>Bulk-only samples</h3><p class="pp-sub">Figure 4 · 122 sepsis and 164 COVID-19 samples, 4,000 cells each</p><ul><li><strong>0.980</strong><span>shared-gene correlation in sepsis (0.979 in COVID-19), against 0.937 and 0.972 for scSemiProfiler</span></li><li><strong>13 / 14</strong><span>published disease programs reproduced: 6 of 7 in sepsis and 7 of 7 in COVID-19</span></li><li><strong>18.0%</strong><span>B-cell fraction in COVID-19-positive patients, against 17.3% measured and 3.7% for scSemiProfiler</span></li><li><strong>0.52–0.73</strong><span>case–control log-fold-change correlations in sepsis, against 0.15–0.21 for scSemiProfiler</span></li></ul><a class="pp-figlink" href="#fig4" data-fig="fig4">Figure 4 in the explorer →</a></div></div>
+      </section>
+
+      <section class="trajectory-study" id="rare" aria-labelledby="rare-title">
+        <div class="trajectory-study-head"><div><p class="section-label">Figure 5</p><h2 id="rare-title">Rare immune states</h2></div></div>
+        <p class="pp-lede">Rare populations are easily lost in bulk data. With one five-donor reference per cohort, PBiSC generated 13 of 14 prespecified rare states in sepsis cases and 12 of 13 in COVID-19; only innate lymphoid cells were missing. Archived scSemiProfiler profiles lacked case cells in seven and eight states.</p>
+        <div class="pp-card" data-pp-rare></div>
+        <p class="pp-note">Measured: single-cell data from a separate group of donors in the same cohort (Measured B). Percentages use the parent lineage; HSC and HSPC use all cells. Open circles mark zero cells. The scSemiProfiler profiles cover a different subset of samples.</p>
+        <a class="pp-figlink" href="#fig5" data-fig="fig5">Figure 5 in the explorer →</a>
+      </section>
+
+      <section class="trajectory-study" id="severity" aria-labelledby="severity-title">
+        <div class="trajectory-study-head"><div><p class="section-label">Figure 6</p><h2 id="severity-title">COVID-19 severity</h2></div></div>
+        <p class="pp-lede">Of 66 patients with end-stage kidney disease (ESKD) and COVID-19, 37 had single-cell data. PBiSC generated profiles from the bulk RNA-seq of 29 more. Adding them doubled the cell fractions associated with draw-day WHO grade, from 9 to 18 of 43.</p>
+        <div class="pp-card" data-pp-severity></div>
+        <p class="pp-note">Each fraction was rank-normalized within its source and regressed on WHO grade, adjusted for weeks since the first positive swab and accounting for repeated draws (GEE). q: Benjamini–Hochberg across 43 fractions. Four independent measured cohorts showed the same direction for dividing ASCs, HSPCs, MAIT, CD56-bright NK, γδ T and central-memory CD8 T cells.</p>
+        <p class="pp-note">ASC, antibody-secreting cell; ASDC, AXL⁺SIGLEC6⁺ dendritic cell; CM, central memory; CTL, cytotoxic T cell; dex, dexamethasone-associated; HSPC, hematopoietic stem and progenitor cell; MAIT, mucosal-associated invariant T cell.</p>
+        <a class="pp-figlink" href="#fig6" data-fig="fig6">Figure 6 in the explorer →</a>
+      </section>
+
+      <section class="trajectory-study" id="figures" aria-labelledby="figures-title">
+        <div class="trajectory-study-head"><div><p class="section-label">22 figures</p><h2 id="figures-title">Every figure, panel by panel</h2></div></div>
+        <p class="pp-lede">Pick a figure, then a panel letter, to read its legend. Figures and legends are those of the submitted manuscript.</p>
+        <div data-pp-figures></div>
+        <noscript><p class="pp-note">Enable JavaScript to explore the figures.</p></noscript>
+      </section>
+
+      <section class="trajectory-study" id="limits" aria-labelledby="limits-title">
+        <div class="trajectory-study-head"><div><p class="section-label">Limits</p><h2 id="limits-title">What PBiSC does not do yet</h2></div></div>
+        <ul class="pp-list"><li>Adapting PBiSC to a new cohort needs paired bulk RNA-seq and scRNA-seq data from donors in that cohort.</li><li>Direct scRNA-seq is still needed to confirm previously unobserved cell states and to validate predictions for individual bulk-only patients.</li><li>The best choice of reference donors and performance in tissues other than blood remain to be evaluated.</li><li>scSemiProfiler had higher DEG precision in six of eight lineage comparisons.</li><li>PBiSC is a research model, not a clinical tool.</li></ul>
+      </section>
+
+      <section class="trajectory-study" id="data" aria-labelledby="data-title">
+        <div class="trajectory-study-head"><div><p class="section-label">Open science</p><h2 id="data-title">Data and code</h2></div></div>
+        <div class="pp-links"><a href="/papers/#pbisc-diffusion"><b>Manuscript</b><span>Request a private copy of the submitted manuscript.</span></a><a href="https://github.com/junidude/PBISC"><b>Code ↗</b><span>Training, inference, evaluation and figure code on GitHub (MIT).</span></a><a href="https://huggingface.co/datasets/junidude14/PBISC-data/tree/99e64f53ad10293e4676f0ff12adfcd2b14d4445"><b>Data ↗</b><span>PBISC-data on Hugging Face: the assembled corpus, generated cells and paired-sample splits.</span></a><a href="https://huggingface.co/datasets/junidude14/PBISC-data/tree/99e64f53ad10293e4676f0ff12adfcd2b14d4445/paper-data/2026-11-28"><b>Figure source tables ↗</b><span>The tables behind every figure, with an index by figure.</span></a><a href="https://huggingface.co/junidude14/PBISC"><b>Model ↗</b><span>Pretrained 6,000-gene model and cohort weights. Sign in and accept the access conditions.</span></a><a href="/research/pbisc-diffusion/assets/paper-v1/MANIFEST.json"><b>Page data ↗</b><span>The data of this page, built from the manuscript files and the public tables.</span></a></div>
+        <details class="trajectory-method-downloads trajectory-archive"><summary>Recording files and metadata</summary><p class="pp-note">The recorded runs use the checkpoint named in their metadata (ctx2048 · E12 · EMA).</p><div class="trajectory-links"><a href="/research/pbisc-diffusion/assets/recordings-white-4k-20260922/render-manifest.json">4K recording · JSON ↗</a><a href="/research/pbisc-diffusion/assets/interactive-v1/manifest.json">Interactive data · JSON ↗</a><a href="/research/pbisc-diffusion/assets/v3/methods.json">Sampling metadata (JSON) ↗</a><a href="/research/pbisc-diffusion/assets/single-cell-v1/single-cell-methods.json">One-cell methods (JSON) ↗</a><a href="/research/pbisc-diffusion/assets/volcano-groundtruth/volcano-methods.json">Volcano methods (JSON) ↗</a><a href="/research/pbisc-diffusion/assets/volcano-groundtruth/volcano-stats.csv.gz">Gene statistics (CSV.gz) ↗</a><a href="/research/pbisc-diffusion/assets/volcano-groundtruth/volcano-endpoint-diagnostics.csv">Endpoint diagnostics (CSV) ↗</a><a href="/research/pbisc-diffusion/assets/v2/diffusion-trajectory.mp4">Previous recording (v2) ↗</a><a href="/research/pbisc-diffusion/assets/recordings-white-4k-20260922/volcano-4k.mp4" download>Earlier recording · SLE vs HC gene differences (63,000 generated cells, 4K MP4) ↗</a></div></details>
       </section>
     </main>
     <footer class="site-footer">
@@ -126,6 +161,7 @@
     </footer>
     <script src="/script.js?v=20260920-1"></script>
     <script src="/research/pbisc-diffusion/interactive-figures.js?v=20260922-copy-836ed646b6" defer></script>
+    <script src="/research/pbisc-diffusion/paper.js?v=20261203-1" defer></script>
     <script type="module" src="/research/architecture/architecture.js?v=20260922-copy-4409602f34"></script>
   </body>
 </html>

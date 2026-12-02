@@ -40,12 +40,13 @@
     <main id="main">
       <section class="page-head" aria-labelledby="papers-title">
         <h1 id="papers-title">논문</h1>
-        <p>논문 세 편이 심사 중입니다. 연구자는 비공개 사본을 요청할 수 있습니다.</p>
+        <p>원고 네 편을 투고했거나 심사 중입니다. 연구자는 비공개 사본을 요청할 수 있습니다.</p>
         <div class="btn-group"><button class="btn btn-primary" type="button" data-paper-request="General manuscript request">비공개 사본 요청</button></div>
       </section>
 
       <section class="section section-tight papers" aria-label="논문">
-        <article class="paper" id="pbisc">
+        <article class="paper" id="pbisc-diffusion"><figure class="paper-cover"><img src="/assets/manuscript-previews/pbisc-diffusion-cover.jpg?v=20261203-1" alt="PBiSC 원고의 Figure 1" width="757" height="980"><figcaption>Figure 1</figcaption></figure><div><span class="status">투고 · 2026년 12월</span><h2>PBiSC: bulk 혈액 RNA-seq에서 label 없이 single-cell profile을 생성하는 diffusion 모델</h2><p>혈액 세포 3,300만 개로 사전학습하고 cohort마다 donor 5명의 paired 데이터로 맞춰, cell type label이나 비율 없이 bulk RNA-seq에서 single-cell profile을 생성합니다. <a class="link" href="/research/pbisc-diffusion/ko/">연구 결과 살펴보기</a></p><button class="btn btn-primary" type="button" data-paper-request="PBiSC: a diffusion model for label-free generation of single-cell profiles from bulk blood RNA-seq" aria-label="PBiSC 비공개 사본 요청">비공개 사본 요청</button></div></article>
+          <article class="paper" id="pbisc">
           <figure class="paper-cover"><img src="/assets/manuscript-previews/pbisc-preview.jpg?v=20260814-3" alt="PBISC 원고 첫 페이지의 흐림 처리된 미리보기" width="757" height="980"><figcaption>흐림 처리된 미리보기</figcaption></figure>
           <div>
             <span class="status">심사 중 · BIBM full paper</span>
@@ -90,8 +91,8 @@
             <label class="form-wide">전문 프로필 또는 웹사이트 <span>(선택)</span><input name="profile" type="url" autocomplete="url" placeholder="https://"></label>
             <label class="form-wide">원고
               <select name="paper" required>
-                <option value="General manuscript request">General inquiry</option>
-                <option value="PBISC: reference-free single-cell-resolution deconvolution of PBMC bulk RNA-seq">PBISC</option>
+                <option value="General manuscript request">General inquiry</option><option value="PBiSC: a diffusion model for label-free generation of single-cell profiles from bulk blood RNA-seq">PBiSC</option>
+                <option value="PBISC: reference-free single-cell-resolution deconvolution of PBMC bulk RNA-seq">PBISC (BIBM)</option>
                 <option value="Transcriptome Models">Transcriptome Models</option>
                 <option value="RNA-LLM: transcriptomes as one language-model token">RNA-LLM</option>
               </select>
