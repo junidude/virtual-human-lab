@@ -16,7 +16,7 @@ Then open `http://localhost:4173`.
 - `/research/` and `/research/ko/` — PBISC, Transcriptome Models, RNA-LLM and case2RL
 - `/research/pbisc-diffusion/` and `/research/pbisc-diffusion/ko/` — PBiSC, the submitted manuscript: its three stages, recorded denoising runs, interactive results for Figures 2, 5 and 6, and every figure with its panel letters and legend
 - `/research/pbisc-diffusion/one-cell/` and its `/ko/` page — interactive step-by-step view of one generated cell
-- `/research/transcriptome-models/` and its `/ko/` page — explore six single-cell and four bulk RNA training recipes, then compare checkpoint LogME, final model ranks and expression tests
+- `/research/transcriptome-models/` and its `/ko/` page — five games on the Transcriptome Models manuscript: play each recipe's training game on an illustrative sample, bet on probe gains, task winners and early LogME picks, plug RNA models into a language model, and keep a scorecard
 - `/research/talk/` and `/research/talk/ko/` — TALK playground: recorded RNA-LLM answers for real cells (data from `python tools/make_talk_demo.py`)
 - `/research/case2rl/` and `/research/case2rl/ko/` — case2RL: case-report PDFs, diagnostic environments, pilot rollouts and review
 - `/research/case2rl/review/` and its `/ko/` page — two recorded rollouts, blinded labels, turn-level review, browser snapshots and JSON import/export
@@ -85,6 +85,18 @@ severity-linked fractions) and stops if one differs. It also writes the Figure 1
 uv run --with pymupdf --with pillow --with lxml python tools/make_pbisc_paper.py \
   --figure-pdf PBISC-Diffusion.pdf --frame-map FRAME_MAP.json --word PBISC-Diffusion_EN.docx \
   --tables paper-data/2026-11-28/tables --out research/pbisc-diffusion/assets/paper-v1
+```
+
+The Transcriptome Models page (`research/transcriptome-models/`, `play.js`, `play.css`) reads one file,
+`play-data.json`, which `tools/make_transcriptome_play.py` builds from the manuscript tables (Tables 2–6, 16, 17
+and 20) and the two source files in `tools/transcriptome_sources/` (unrounded probe, task and checkpoint LogME
+scores; the five main datasets match Table 20 exactly). Every run checks each table value against the manuscript
+PDF and stops if one differs. The PDF is private and is passed in; it is not kept here. The samples in Game 1 are
+illustrative and written in `play.js`.
+
+```bash
+uv run --with pymupdf python tools/make_transcriptome_play.py \
+  --paper manuscript.pdf --out research/transcriptome-models/play-data.json
 ```
 
 The case2RL explorer exports only the project's explicitly publishable synthetic fixture and

@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Transcriptome Models | Virtual Human Lab</title>
-    <meta name="description" content="단일세포 RNA 6종과 bulk RNA 4종의 학습 레시피를 그림으로 살펴보세요. 각 모델이 어떤 입력을 보고 무엇을 예측하는지 확인할 수 있습니다.">
+    <meta name="description" content="RNA 모델 10개의 학습 게임을 직접 해 보고, 시험마다 어느 모델이 이길지 걸어 보세요. 한 시험이 다음 시험을 예측하는지 확인할 수 있습니다.">
     <meta property="og:title" content="Transcriptome Models | Virtual Human Lab">
-    <meta property="og:description" content="단일세포 RNA 6종과 bulk RNA 4종의 학습 레시피를 그림으로 살펴보세요. 각 모델이 어떤 입력을 보고 무엇을 예측하는지 확인할 수 있습니다.">
+    <meta property="og:description" content="RNA 모델 10개의 학습 게임을 직접 해 보고, 시험마다 어느 모델이 이길지 걸어 보세요. 한 시험이 다음 시험을 예측하는지 확인할 수 있습니다.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.virtualhumanlab.com/research/transcriptome-models/ko/">
     <meta property="og:locale" content="ko_KR">
@@ -22,14 +22,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css?v=20261120-2">
-    <link rel="stylesheet" href="/research/pbisc-diffusion/trajectory.css?v=20260922-recordings-7e8d80b6a2">
-    <link rel="stylesheet" href="/research/pbisc-diffusion/interactive-figures.css?v=20260920-1">
-    <link rel="stylesheet" href="/research/transcriptome-models/explorer.css?v=20261122-1">
-    <link rel="stylesheet" href="/research/transcriptome-models/checkpoint-explorer.css?v=20261121-1">
-    <script src="/research/transcriptome-models/checkpoint-explorer.js?v=20261121-1" defer></script>
-    <script src="/research/transcriptome-models/explorer.js?v=20261120-2" defer></script>
-    <link rel="stylesheet" href="/research/transcriptome-models/recipe-guide.css?v=20261122-1">
-    <script src="/research/transcriptome-models/recipe-guide.js?v=20261122-1" defer></script>
+    <link rel="stylesheet" href="/research/transcriptome-models/play.css?v=20261203-1">
+    <script src="/research/transcriptome-models/play.js?v=20261203-1" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -45,286 +39,55 @@
       </div>
     </header>
 
-    <main id="main">
-      <header class="page-head recipe-masthead">
+    <main id="main" class="tm">
+      <header class="page-head tm-head">
         <a href="/research/ko/#transcriptome-models" class="back">← 연구</a>
         <h1>Transcriptome Models</h1>
-        <p>열 가지 RNA 학습 레시피 중 하나를 골라 모델이 보는 입력과 맞혀야 할 정답을 살펴보세요.</p>
+        <p>RNA 모델 10개를 같은 데이터로 학습시키고 한 가지만 바꿨습니다. 샘플을 어떻게 읽고, 무엇을 맞히게 하는지입니다. 모델의 학습 게임을 직접 해 보고, 어느 모델이 이길지 걸어 보고, 한 시험이 다음 시험을 예측하는지 확인해 보세요.</p>
+        <p class="tm-status">원고 심사 중 · 비공개 사본 요청 가능</p>
+        <div class="btn-group"><a class="btn btn-primary" href="#play">게임 시작</a><a class="btn btn-secondary" href="/papers/ko/#transcriptome-models">비공개 사본 요청</a></div>
       </header>
-
-      <section class="recipe-guide-section" id="recipe-guide" aria-labelledby="recipe-guide-heading">
-        <h2 id="recipe-guide-heading" class="sr-only">학습 레시피 둘러보기</h2>
-        <div id="recipe-guide-fallback">
-          <div class="recipe-static-grid">
-            <div class="recipe-static-group"><h3>단일세포 RNA</h3>
-              <details name="recipe-static-sc" data-modality="sc" data-recipe="Presence" open>
-                <summary><b>Presence</b> · 이 유전자가 발현됐을까?</summary>
-                <p class="recipe-static-tokens"><span>보이는 유전자 ID</span><i aria-hidden="true">→</i><strong>예 / 아니요</strong></p>
-                <p>발현된 유전자 일부를 빼고 나머지 유전자 ID를 보여 줍니다. 모델은 따로 물어본 유전자가 발현됐는지, 측정값이 0이었는지 구별합니다.</p>
-              </details>
-              <details name="recipe-static-sc" data-modality="sc" data-recipe="Identity">
-                <summary><b>Identity</b> · 가려진 유전자는 무엇일까?</summary>
-                <p class="recipe-static-tokens"><span>ID · ? · ID</span><i aria-hidden="true">→</i><strong>유전자 ID</strong></p>
-                <p>유전자마다 평소 발현 수준에 비해 얼마나 높게 발현됐는지에 따라 순서를 정합니다. 모델은 주변 ID를 보고 선택된 위치의 원래 유전자를 맞힙니다.</p>
-              </details>
-              <details name="recipe-static-sc" data-modality="sc" data-recipe="GPT">
-                <summary><b>GPT</b> · 다음 유전자는 무엇일까?</summary>
-                <p class="recipe-static-tokens"><span>지금까지의 ID</span><i aria-hidden="true">→</i><strong>다음 ID</strong></p>
-                <p>발현량이 높은 유전자부터 차례로 놓습니다. 모델은 현재 위치까지 읽은 ID로 바로 다음 유전자 ID를 예측합니다.</p>
-              </details>
-              <details name="recipe-static-sc" data-modality="sc" data-recipe="Bin-Class">
-                <summary><b>Bin-Class</b> · 어느 발현 구간에 속할까?</summary>
-                <p class="recipe-static-tokens"><span>유전자 ID · ?</span><i aria-hidden="true">→</i><strong>범주 1–5</strong></p>
-                <p>유전자 ID는 보이고 양수 발현량이 속한 구간만 가려집니다. 모델은 다섯 범주 중 하나를 고릅니다.</p>
-              </details>
-              <details name="recipe-static-sc" data-modality="sc" data-recipe="Bin-Value">
-                <summary><b>Bin-Value</b> · 구간 번호는 얼마일까?</summary>
-                <p class="recipe-static-tokens"><span>유전자 ID · ?</span><i aria-hidden="true">→</i><strong>구간 번호 1–50</strong></p>
-                <p>한 세포 안의 양수 발현값을 분위수 구간으로 나눕니다. 가린 구간 번호를 숫자로 예측하므로 한 칸보다 두 칸 빗나갈 때 오차가 더 큽니다.</p>
-              </details>
-              <details name="recipe-static-sc" data-modality="sc" data-recipe="Value">
-                <summary><b>Value</b> · 얼마나 발현됐을까?</summary>
-                <p class="recipe-static-tokens"><span>유전자 ID · ?</span><i aria-hidden="true">→</i><strong>연속 발현값</strong></p>
-                <p>선택한 유전자의 ID는 입력에 남기고 양수 발현량을 가립니다. 모델은 세포 내에서 정규화하고 로그 변환한 발현값을 복원합니다.</p>
-              </details>
-            </div>
-            <div class="recipe-static-group"><h3>Bulk RNA</h3>
-              <details name="recipe-static-bulk" data-modality="bulk" data-recipe="Identity">
-                <summary><b>Identity</b> · 가려진 유전자는 무엇일까?</summary>
-                <p class="recipe-static-tokens"><span>ID · ? · ID</span><i aria-hidden="true">→</i><strong>유전자 ID</strong></p>
-                <p>각 유전자의 기준 분포를 이용해 순서를 정합니다. 선택한 양수 유전자의 ID를 가리면 모델이 양옆의 문맥을 읽고 원래 ID를 맞힙니다.</p>
-              </details>
-              <details name="recipe-static-bulk" data-modality="bulk" data-recipe="GPT">
-                <summary><b>GPT</b> · 다음 유전자는 무엇일까?</summary>
-                <p class="recipe-static-tokens"><span>지금까지의 ID</span><i aria-hidden="true">→</i><strong>다음 ID</strong></p>
-                <p>각 유전자의 기준 분포를 사용해 순서를 정한 뒤 ID를 나열합니다. 모델은 현재 위치까지의 ID를 보고 다음 ID를 맞힙니다.</p>
-              </details>
-              <details name="recipe-static-bulk" data-modality="bulk" data-recipe="Bin-Class">
-                <summary><b>Bin-Class</b> · 어느 발현 구간에 속할까?</summary>
-                <p class="recipe-static-tokens"><span>유전자 ID · ?</span><i aria-hidden="true">→</i><strong>발현 범주</strong></p>
-                <p>측정한 유전자를 고정된 ID 순서로 놓습니다. 모델은 선택한 위치의 원래 범주를 맞힙니다. 0은 별도 범주이고 양수 발현값은 1–64 구간을 사용합니다.</p>
-              </details>
-              <details name="recipe-static-bulk" data-modality="bulk" data-recipe="Value">
-                <summary><b>Value</b> · 얼마나 발현됐을까?</summary>
-                <p class="recipe-static-tokens"><span>유전자 ID · ?</span><i aria-hidden="true">→</i><strong>연속 발현값</strong></p>
-                <p>고정된 유전자 순서에서 측정한 발현값을 사인·코사인 함수로 표현합니다. 선택한 위치의 유전자 ID는 남겨 두고 로그 변환한 TPM을 맞힙니다. 측정값 0도 정답이 될 수 있습니다.</p>
-              </details>
-            </div>
-          </div>
-        </div>
-        <div id="recipe-guide-app" hidden></div>
+      <div class="tm-facts"><div class="tm-fact"><strong>10</strong><span>모델: 단일세포 6, bulk 4</span></div><div class="tm-fact"><strong>2,000만</strong><span>단일세포 corpus의 세포</span></div><div class="tm-fact"><strong>57.5만</strong><span>bulk corpus의 프로필</span></div><div class="tm-fact"><strong>8 × 512</strong><span>층 × 폭, 모든 모델 동일</span></div><div class="tm-fact"><strong>3번</strong><span>모델마다 학습 반복</span></div></div>
+      <ol class="tm-map"><li><a href="#play"><b>1</b>모델 되어 보기</a></li><li><a href="#probe"><b>2</b>점수냐 상승이냐</a></li><li><a href="#biology"><b>3</b>probe 1위 vs 생물학</a></li><li><a href="#scout"><b>4</b>일찍 골라 보기</a></li><li><a href="#qa"><b>5</b>언어 모델에 꽂기</a></li><li><a href="#scorecard"><b>★</b>내 성적표</a></li></ol>
+      <section class="tm-game" id="play" aria-labelledby="play-title">
+        <div class="tm-game-head"><span class="tm-kicker">게임 1</span><h2 id="play-title">모델 되어 보기</h2><p>모든 모델은 같은 방식으로 배웁니다. 샘플 일부를 가리고, 그것을 다시 맞힙니다. 레시피 10개는 무엇을 가리는지, 샘플을 어떻게 적는지가 다릅니다. 샘플과 레시피를 고르고 직접 해 보세요.</p></div>
+        <div class="tm-card" data-tm-play><h3 class="tm-mini-h">단일세포</h3><ul class="tm-fallback"><li><b>Presence</b> (UCE): 발현된 유전자 이름만 읽고, 빼 둔 유전자가 발현됐는지 맞힙니다.</li><li><b>Identity</b> (Geneformer): 평소 수준 대비로 줄 세운 유전자를 읽고, 가려진 유전자를 맞힙니다.</li><li><b>GPT</b> (tGPT): 발현 순으로 줄 세운 유전자를 읽고, 다음 유전자를 맞힙니다.</li><li><b>Bin-Class</b> (scBERT): 유전자마다 1–5 단계를 읽고, 가려진 단계를 맞힙니다.</li><li><b>Bin-Value</b> (scGPT): 유전자마다 1–50 구간을 읽고, 가려진 구간을 추정합니다.</li><li><b>Value</b> (CellFM): 유전자마다 값을 읽고, 가려진 값을 추정합니다.</li></ul><h3 class="tm-mini-h">Bulk</h3><ul class="tm-fallback"><li><b>Identity</b> (GeneRAIN): 다른 샘플 대비로 줄 세운 유전자를 읽고, 가려진 유전자를 맞힙니다.</li><li><b>GPT</b> (GeneRAIN): 같은 순서를 읽고, 다음 유전자를 맞힙니다.</li><li><b>Bin-Class</b> (BulkRNABert): 모든 유전자의 0–64 구간을 읽고, 가려진 구간을 맞힙니다.</li><li><b>Value</b> (BulkFormer): 모든 유전자의 값을 읽고, 가려진 값을 추정합니다.</li></ul><p class="tm-fallback">이 게임은 JavaScript가 켜져 있어야 합니다.</p></div>
+        <p class="tm-finding"><b>왜 중요한가.</b> 레시피는 Geneformer, scGPT, BulkFormer 같은 기존 모델을 따랐습니다. 여기서는 corpus와 모델 크기가 같아서, 차이는 레시피 자체에서 나옵니다.</p>
       </section>
-
-      <h2 class="recipe-results-heading" id="recipe-results">레시피별 실험 결과</h2>
-      <nav class="trajectory-tabs recipe-results-nav" aria-label="실험 결과 둘러보기">
-        <a href="#checkpoint-explorer">체크포인트 LogME</a>
-        <a href="#held-out">조기 모델 선택</a>
-        <a href="#rankings">유전자 발현 검사</a>
-        <a href="#findings">연구 결과</a>
-        <a href="#methods-title">방법</a>
-      </nav>
-
-      <section class="trajectory-study" id="checkpoint-explorer" aria-labelledby="checkpoint-title">
-        <div class="trajectory-study-head">
-          <div>
-            <h2 id="checkpoint-title">초기 LogME로 최종 성능 순위 예측</h2>
-            <p class="trajectory-short-note">체크포인트마다 모델을 고정하고, 그 모델이 뽑은 특징이 과제의 학습용 정답을 얼마나 잘 설명하는지 LogME로 점수를 매겼습니다. 체크포인트를 골라 당시의 모델 순위와 최종 평가 순위를 비교해 보세요.</p>
-          </div>
-        </div>
-        <div id="checkpoint-fallback" class="tm-fallback">
-          <p>Segerstolpe 세포 유형 분류에서 모델 6종의 LogME와 최종 성능 간 순위 상관은 학습 전 −0.14에서 2만 5천 스텝 후 +0.83으로 바뀌었습니다.</p>
-          <noscript><p>다른 과제와 체크포인트를 선택하려면 JavaScript를 켜 주세요.</p></noscript>
-        </div>
-        <div id="checkpoint-interactive" class="pbx" hidden>
-          <div class="ck-card">
-            <div class="ck-top">
-              <div>
-                <h3>학습 단계별 순위 일치도</h3>
-                <p>체크포인트를 바꿔도 비교 기준인 최종 성능 점수는 같습니다.</p>
-              </div>
-              <label class="ck-task" for="checkpoint-task">데이터셋과 생물학적 과제
-                <select id="checkpoint-task">
-                  <optgroup label="기존 데이터셋">
-                    <option value="tabula" data-metric="macro-F1">Tabula Sapiens · 세포 유형</option>
-                    <option value="adamson" data-metric="Pearson r">Adamson · 유전자 교란</option>
-                    <option value="norman" data-metric="Pearson r">Norman · 유전자 교란</option>
-                    <option value="tcga" data-metric="macro-F1">TCGA · 암 유형</option>
-                    <option value="panacea" data-metric="Pearson r">PANACEA · 약물 반응</option>
-                  </optgroup>
-                  <optgroup label="추가 데이터셋">
-                    <option value="segerstolpe" data-metric="macro-F1" selected>Segerstolpe · 세포 유형</option>
-                    <option value="muraro" data-metric="macro-F1">Muraro · 세포 유형</option>
-                    <option value="darmanis" data-metric="macro-F1">Darmanis · 세포 유형</option>
-                    <option value="met500" data-metric="macro-F1">MET500 · 암 유형</option>
-                    <option value="pog570" data-metric="macro-F1">POG570 · 암 유형</option>
-                    <option value="replogle_rpe1" data-metric="Pearson r">Replogle RPE1 · 유전자 교란</option>
-                    <option value="replogle_k562_essential" data-metric="Pearson r">Replogle K562 Essential · 유전자 교란</option>
-                    <option value="nadig_hepg2" data-metric="Pearson r">Nadig HepG2 · 유전자 교란</option>
-                    <option value="gdpx2" data-metric="Pearson r">GDPx2 · 약물 반응</option>
-                  </optgroup>
-                </select>
-              </label>
-            </div>
-            <div class="ck-grid">
-              <fieldset class="ck-timeline">
-                <legend>학습 체크포인트</legend>
-                <div class="ck-plot" aria-hidden="true">
-                  <div class="ck-gridlines"><span>+1</span><span>0</span><span>−1</span></div>
-                  <div class="ck-graph">
-                    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="checkpoint-curve" vector-effect="non-scaling-stroke"/></svg>
-                    <div id="checkpoint-markers"></div>
-                  </div>
-                </div>
-                <div class="ck-stages">
-                    <label><input id="ck-stage-untrained" type="radio" name="checkpoint-stage" value="untrained"><span>초기화<small data-rho="untrained"></small></span></label>
-                    <label><input id="ck-stage-25k" type="radio" name="checkpoint-stage" value="25k" checked><span><span class="ck-full">2.5만 스텝</span><span class="ck-short">2.5만</span><small data-rho="25k"></small></span></label>
-                    <label><input id="ck-stage-50k" type="radio" name="checkpoint-stage" value="50k"><span><span class="ck-full">5만 스텝</span><span class="ck-short">5만</span><small data-rho="50k"></small></span></label>
-                    <label><input id="ck-stage-final" type="radio" name="checkpoint-stage" value="final"><span>최종<small data-rho="final"></small></span></label>
-                </div>
-              </fieldset>
-              <div class="ck-result" role="status" aria-live="polite" aria-atomic="true">
-                <p class="ck-metric-label">스피어만 순위 상관</p>
-                <strong id="checkpoint-rho"></strong>
-                <p id="checkpoint-interpretation"></p>
-                <p class="ck-pick" id="checkpoint-pick"></p>
-              </div>
-            </div>
-            <details class="ck-values">
-              <summary>이 체크포인트의 전체 모델 순위 보기</summary>
-              <table>
-                <caption class="sr-only" id="checkpoint-caption"></caption>
-                <thead><tr><th scope="col">LogME<br>순위</th><th scope="col">모델</th><th scope="col">LogME</th><th scope="col">최종 순위</th><th scope="col" id="checkpoint-outcome"></th></tr></thead>
-                <tbody id="checkpoint-rows"></tbody>
-              </table>
-              <p class="ck-rounding">순위는 반올림 전 점수로 계산했습니다. 표는 소수 셋째 자리까지 표시합니다.</p>
-            </details>
-          </div>
-          <p class="trajectory-short-note" id="checkpoint-scope">각 점은 데이터셋 하나에서 단일세포 모델 6종 또는 bulk RNA 모델 4종을 비교한 값입니다. 모델마다 세 번 측정한 점수의 평균으로 순위를 매겼습니다. 초기화는 학습 전 상태이며, 최종 체크포인트는 학습 종료 시점의 비교 기준입니다.</p>
-        </div>
-        <p class="trajectory-short-note">2만 5천 단계에서 LogME가 높은 모델일수록 최종 점수가 높은 경향이 기존 데이터셋 5개 모두와 추가 데이터셋 9개 중 8개에서 나타났습니다. LogME 1위가 실제 최종 1위였던 경우는 14개 중 7개였고, GDPx2에서는 순위가 반대 방향이었습니다(ρ = −0.80).</p>
+      <section class="tm-game" id="probe" aria-labelledby="probe-title">
+        <div class="tm-game-head"><span class="tm-kicker">게임 2</span><h2 id="probe-title">점수냐 상승이냐</h2><p>Probe는 단순한 선형 판독기입니다. 모델이 요약한 샘플에서 유전자의 발현 여부, 순서, 수준을 바로 읽어 낼 수 있는지 봅니다. <b>점수</b>는 학습된 모델의 성적이고, <b>상승</b>은 같은 모델을 무작위 가중치로 둔 것보다 학습이 더해 준 만큼입니다.</p></div>
+        <div class="tm-card" data-tm-probe><p class="tm-fallback">이 게임은 JavaScript가 켜져 있어야 합니다.</p></div>
+        <p class="tm-finding"><b>결과.</b> 6번의 비교 중 5번에서 최고 점수와 최대 상승이 서로 다른 레시피에 돌아갔습니다. 무작위 가중치 모델과 단순 기준도 발현 여부와 순서는 이미 잘 읽습니다. 학습이 가장 많이 더해 준 것은 발현 수준입니다.</p>
       </section>
-
-      <section class="trajectory-study ck-selection" id="held-out" aria-labelledby="held-out-title">
-        <div class="trajectory-study-head"><div>
-          <h2 id="held-out-title">초기에 한 모델을 고르면 최종 몇 위일까요?</h2>
-          <p class="trajectory-short-note">각 과제의 학습용 데이터에서 LogME가 가장 높은 모델을 고른 뒤, 따로 남겨 둔 평가 데이터에서 그 모델의 최종 순위를 확인했습니다. 평균 순위가 1에 가까울수록 잘 고른 것입니다.</p>
-        </div></div>
-        <div class="ck-selection-card">
-          <table>
-            <caption>선택한 모델의 평균 최종 순위</caption>
-            <thead><tr><th scope="col">기존 데이터셋</th><th scope="col">학습 전에 선택</th><th scope="col">2만 5천 단계에서 선택</th></tr></thead>
-            <tbody>
-              <tr data-dataset="tabula"><th scope="row">Tabula Sapiens <small>(6종)</small></th><td>1.71</td><td>1.29</td></tr>
-              <tr data-dataset="adamson"><th scope="row">Adamson <small>(6종)</small></th><td>3.33</td><td>2.33</td></tr>
-              <tr data-dataset="norman"><th scope="row">Norman <small>(6종)</small></th><td>3.00</td><td>2.00</td></tr>
-              <tr data-dataset="tcga"><th scope="row">TCGA <small>(4종)</small></th><td>1.07</td><td>1.07</td></tr>
-              <tr data-dataset="panacea"><th scope="row">PANACEA <small>(4종)</small></th><td>1.97</td><td>2.06</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <details class="trajectory-archive">
-          <summary>평가 데이터를 다르게 나누면 어떻게 될까요?</summary>
-          <p>기존 비교에서 2만 5천 단계에 모델을 고르면 세 단일세포 데이터셋 모두에서 평균 순위가 좋아졌습니다. TCGA는 같았고 PANACEA는 조금 낮아졌습니다. Tabula Sapiens의 순위는 조직별·평가 실행별로 다섯 폴드의 평균 성능을 사용했습니다.</p>
-          <p>Adamson과 Norman에서는 처음에 데이터를 한 번씩 나눴습니다. 평가 데이터를 바꿔 가며 다섯 폴드에서 선택을 반복하자 결과도 달라졌습니다. 학습 전과 2만 5천 단계의 선택을 비교하면 여섯 모델 중 Adamson은 평균 3.67위에서 4.33위로, Norman은 3.47위에서 4.07위로 내려갔습니다.</p>
-        </details>
+      <section class="tm-game" id="biology" aria-labelledby="biology-title">
+        <div class="tm-game-head"><span class="tm-kicker">게임 3</span><h2 id="biology-title">probe 1위가 생물학에서도 이길까</h2><p>이제 실제 과제입니다. 세포 유형 맞히기, CRISPR knockdown 효과 예측, 암 종류 맞히기, 약물 효과 예측입니다. 왼쪽은 probe 점수 순위입니다. 과제 1위를 걸고 실제 순위를 확인하세요.</p></div>
+        <div class="tm-card" data-tm-bio><p class="tm-fallback">이 게임은 JavaScript가 켜져 있어야 합니다.</p></div>
+        <p class="tm-finding"><b>결과.</b> 과제마다 1위가 바뀌고, probe 순위는 좋은 단서가 아닙니다. Presence는 value probe 점수가 가장 낮은데도 세포 유형 분류 1위입니다. Value는 두 CRISPR 과제에서 1위입니다. PANACEA에서는 value probe가 가장 약한 Identity가 1위입니다. 어떤 bulk 레시피도 단순 기준을 넘지 못했습니다.</p>
       </section>
-
-      <section class="trajectory-study tm-explorer" id="rankings" aria-labelledby="explorer-title">
-        <div class="trajectory-study-head">
-          <div>
-            <h2 id="explorer-title">유전자 발현 검사와 생물학적 과제 순위 비교</h2>
-            <p class="trajectory-short-note">생물학적 과제와 발현 검사를 고른 뒤 모델 이름을 누르면 두 순위에서 그 모델을 따라갈 수 있습니다.</p>
-          </div>
-        </div>
-        <div id="fallback" class="tm-fallback">
-          <p>Tabula Sapiens에서는 유전자 발현 여부를 판별하는 순위와 세포 유형을 분류하는 순위가 여섯 모델 모두 일치했습니다. PANACEA에서는 사전학습 후 네 bulk 모델 모두 약물 반응 예측 점수가 낮아졌습니다.</p>
-          <noscript><p>점수를 직접 비교하려면 JavaScript를 켜 주세요.</p></noscript>
-        </div>
-        <div id="interactive" class="pbx" hidden>
-          <div class="pbx-controls tm-controls">
-            <label for="task">생물학적 과제
-              <select id="task">
-                <optgroup label="단일세포 RNA">
-                  <option value="tabula">세포 유형 · Tabula Sapiens</option>
-                  <option value="adamson">유전자 교란 · Adamson</option>
-                  <option value="norman">유전자 교란 · Norman</option>
-                </optgroup>
-                <optgroup label="Bulk RNA">
-                  <option value="tcga">암 유형 · TCGA</option>
-                  <option value="panacea">약물 반응 · PANACEA</option>
-                </optgroup>
-              </select>
-            </label>
-            <label for="probe">유전자 발현 검사
-              <select id="probe"></select>
-            </label>
-            <fieldset class="tm-measure">
-              <legend>순위 기준</legend>
-              <div class="tm-segment">
-                <label><input type="radio" name="measure" value="final" checked><span>최종 점수</span></label>
-                <label><input type="radio" name="measure" value="gain"><span>사전학습 증감</span></label>
-              </div>
-            </fieldset>
-          </div>
-          <div class="pbx-stage">
-            <div class="tm-chart-head">
-              <div><h3 id="probe-name"></h3><p id="probe-metric"></p></div>
-              <div><h3 id="task-name"></h3><p id="task-metric"></p></div>
-            </div>
-            <div class="tm-ranks">
-              <ol id="probe-list" aria-labelledby="probe-name"></ol>
-              <svg id="connections" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
-              <ol id="task-list" aria-labelledby="task-name"></ol>
-            </div>
-            <div class="pbx-detail" id="detail" role="status" aria-live="polite" aria-atomic="true"></div>
-          </div>
-        </div>
+      <section class="tm-game" id="scout" aria-labelledby="scout-title">
+        <div class="tm-game-head"><span class="tm-kicker">게임 4</span><h2 id="scout-title">일찍 골라 보기</h2><p>모델을 끝까지 학습시키려면 오래 걸립니다. LogME는 학습 중인 모델을 과제의 정답과 견줘 점수를 매기며, 과제용 모델을 따로 학습시키지 않습니다. 학습 시점을 옮겨 가며 밀어 줄 레시피를 고르고, 최종 결과를 확인하세요.</p></div>
+        <div class="tm-card" data-tm-scout><p class="tm-fallback">이 게임은 JavaScript가 켜져 있어야 합니다.</p></div>
+        <p class="tm-finding"><b>결과.</b> 25,000 step에서 LogME는 주요 과제 5개 모두에서 최종 순위와 양의 상관을 보였습니다(ρ 0.40–0.83). 두 CRISPR 과제에서는 아직 음의 상관이던 value probe보다 먼저 신호를 줬습니다. 학습 전부터 보이는 순위도 있어서, 이른 LogME는 증거가 아니라 길잡이입니다.</p>
       </section>
-
-      <section class="trajectory-study" id="findings" aria-labelledby="patterns-title">
-        <div class="trajectory-study-head"><h2 id="patterns-title">연구 결과</h2></div>
-        <div class="tm-patterns">
-          <article>
-            <h3>여섯 모델의 순위가 일치한 경우</h3>
-            <p>Tabula Sapiens에서는 유전자 발현 여부를 판별하는 최종 순위와 세포 유형을 분류하는 최종 순위가 모두 일치했습니다. 사전학습으로 얻은 점수를 기준으로 보면 두 순위가 달라집니다.</p>
-            <button class="btn btn-light tm-preset" type="button" data-example="tabula" hidden>사전학습 증감 비교</button>
-          </article>
-          <article>
-            <h3>사전학습 후 점수가 낮아진 경우</h3>
-            <p>PANACEA에서는 네 bulk RNA 모델 모두 사전학습 후 약물 반응 예측 점수가 낮아졌습니다. 각 모델의 학습 전 점수를 기준으로 계산한 결과입니다.</p>
-            <button class="btn btn-light tm-preset" type="button" data-example="panacea" hidden>약물 반응 결과 보기</button>
-          </article>
-        </div>
-        <details class="trajectory-archive tm-qa">
-          <summary>RNA 질의응답에서는 어떤 모델이 앞섰을까요?</summary>
-          <p>단일세포 모델 6종이 세포나 샘플의 정체성을 묻는 질문에서 참조 답변에 얼마나 높은 확률을 부여하는지 평가했습니다. 모델마다 한 번의 학습 결과를 사용했습니다.</p>
-          <table>
-            <caption class="sr-only">질문 유형별 1위 모델</caption>
-            <thead><tr><th scope="col">질문 유형</th><th scope="col">문항 수</th><th scope="col">1위 모델</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">이전 대화 없음</th><td>94</td><td>Presence</td></tr>
-              <tr><th scope="row">이전 대화 있음</th><td>13</td><td>Value</td></tr>
-            </tbody>
-          </table>
-          <p>두 그룹은 서로 다른 질문으로 구성되어 있어 1위 모델이 달라진 이유를 이전 대화의 유무만으로 설명하기는 어렵습니다.</p>
-        </details>
+      <section class="tm-game" id="qa" aria-labelledby="qa-title">
+        <div class="tm-game-head"><span class="tm-kicker">게임 5</span><h2 id="qa-title">RNA 모델을 언어 모델에 꽂기</h2><p>학습을 마친 RNA 모델을 고정한 채 작은 adapter(Q-Former)로 언어 모델 Qwen3-1.7B에 연결했습니다. 그리고 샘플에 대한 질문에서 언어 모델이 정답 문장을 얼마나 그럴듯하게 보는지 쟀습니다. 모델을 꽂아 비교하고, RNA를 바꿔치기해 보세요.</p></div>
+        <div class="tm-card" data-tm-qa><p class="tm-fallback">이 게임은 JavaScript가 켜져 있어야 합니다.</p></div>
+        <p class="tm-finding"><b>결과.</b> 가장 좋은 RNA 모델은 질문 종류에 따라 바뀌었습니다. 단일세포 모델에서 세포 유형 분류 순위는 정체 질문 순위와 잘 맞았고(ρ = 0.94), 발현값 probe 순위는 맞지 않았습니다. 이 시험은 모델마다 한 번씩만 학습했으니 탐색적 결과로 보세요.</p>
       </section>
-
-      <section class="trajectory-methods" aria-labelledby="methods-title">
-        <h2 id="methods-title">방법</h2>
-        <details class="trajectory-method-downloads" id="checkpoint-method">
-          <summary>체크포인트 예측을 해석하는 방법</summary>
-          <p>LogME는 각 모델이 RNA를 표현한 값과 특정 과제의 정답 또는 반응값으로 계산합니다. 그래서 같은 체크포인트도 과제가 달라지면 순위가 달라질 수 있습니다. 각 시점에서 학습 방식별로 세 번의 실행을 평균하고, LogME 순위와 실제 최종 성능 순위가 얼마나 일치하는지 스피어만 순위상관계수(ρ)로 계산했습니다.</p>
-          <p>학습 전, 2만 5천, 5만 단계는 사전학습의 진행 시점입니다. ‘최종’은 각 실행에서 선택한 체크포인트를 가리킵니다. 이 결과는 완료된 실험을 되짚어 비교한 것입니다. 추가 데이터셋 9개의 네 시점에서 얻은 상관계수 36개에 다중비교 보정을 적용했을 때 5% 유의수준에서 통계적으로 유의한 개별 상관은 없었습니다.</p>
-          <p><a class="link" href="https://proceedings.mlr.press/v139/you21b.html">LogME 계산법 · You 외, ICML 2021</a></p>
-        </details>
-        <details class="trajectory-method-downloads tm-method">
-          <summary>점수 계산 방법</summary>
-          <p>모델 이름은 RNA 인코더의 학습 방식을 나타냅니다. 단일세포 모델끼리, bulk 모델끼리는 같은 데이터로 학습했습니다. 최종 점수는 세 번의 실험을 평균한 값입니다. 사전학습 증감은 매 실험에서 같은 모델의 학습 전 점수를 뺀 후 세 차이를 평균한 값입니다. 학습 전후 모두 과제의 답을 예측하는 판독기를 따로 훈련했습니다.</p>
-          <p>순위는 같은 과제 안에서 모델끼리 비교한 결과입니다. 왼쪽과 오른쪽 검사의 점수 단위는 다를 수 있습니다. 여기에 나온 순위는 이번에 평가한 모델에 한정되며 점수가 아주 비슷해도 순위는 갈릴 수 있습니다.</p>
-        </details>
-        <div class="trajectory-study-link trajectory-links"><a href="/papers/ko/#transcriptome-models">논문 정보 보기 →</a></div>
+      <section class="tm-game" id="scorecard" aria-labelledby="scorecard-title">
+        <div class="tm-game-head"><span class="tm-kicker">결과</span><h2 id="scorecard-title">내 성적표</h2></div>
+        <div class="tm-card" data-tm-score><p class="tm-fallback">이 게임은 JavaScript가 켜져 있어야 합니다.</p></div>
+        <h3 class="tm-mini-h" style="margin-top:28px">논문의 결론</h3>
+        <ol class="tm-takeaways"><li>높은 probe 점수는 무작위 가중치에서도 나옵니다. 점수만이 아니라 학습 안 된 모델 대비 상승을 함께 보고해야 합니다.</li><li>모든 과제에서 이긴 레시피는 없고, 단순한 발현 기준이 모든 bulk 레시피를 이겼습니다.</li><li>학습 초반의 LogME가 주요 과제 5개 모두에서 이미 최종 순위 쪽을 가리켰습니다.</li><li>언어 모델을 거쳐도 세포 유형 능력은 정체 질문으로 이어졌습니다. 발현 수준을 읽는 능력은 이어지지 않았습니다.</li></ol>
       </section>
+      <section class="tm-methods" aria-labelledby="methods-title">
+        <h2 id="methods-title" class="tm-mini-h">연구 개요</h2>
+        <details><summary>모델 학습 방법</summary><p>단일세포 모델은 CZ CELLxGENE Census의 사람 세포 2,000만 개로, bulk 모델은 PreBULK의 프로필 약 57.5만 개로 학습했습니다. 두 쪽 모두 유전자 20,053개의 공통 어휘를 씁니다. 모든 모델은 8층, 폭 512입니다. 단일세포 모델은 2 epoch, bulk 모델은 20 epoch 동안 batch 64로 학습했고, 모델마다 세 번(seed 7, 17, 27) 반복했습니다. 검증 손실이 가장 낮은 checkpoint를 썼고, 모든 시험에서 모델은 고정했습니다.</p></details>
+        <details><summary>숫자 읽는 법</summary><p>점수는 세 번 학습한 평균입니다. 상승은 학습마다 계산한 뒤 평균했습니다. Probe 점수와 macro-F1은 100을 곱했고, 교란 점수는 Pearson 상관입니다. 이 페이지의 무작위 가중치 점수는 점수에서 상승을 뺀 값입니다. 순위는 한 시험 안에서만 비교합니다.</p></details>
+        <details><summary>한계</summary><p>레시피는 기존 모델을 본뜬 것이지 그대로 옮긴 것이 아니고, 모두 같은 크기입니다. 결과는 이 크기의 이 레시피들에 대한 것입니다. LogME 분석은 사후 분석입니다. 질의응답 비교는 모델마다 한 번씩만 학습했고, 그 상관 중 다중 비교 보정을 통과한 것은 없습니다. 게임 1의 샘플은 설명용입니다.</p></details>
+        <p style="margin-top:18px"><a class="link" href="/papers/ko/#transcriptome-models">원고 비공개 사본 요청 →</a></p>
+      </section>
+      <a class="tm-chip" href="#scorecard" data-tm-chip hidden></a>
     </main>
 
     <footer class="site-footer">
