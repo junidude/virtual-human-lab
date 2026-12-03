@@ -56,7 +56,8 @@
     tally: (n, r) => `내 답 ${n}개 · 맞힘 ${r}개`,
     scale: "단일세포 모델은 각각 세포 4,000만 개(2,000만 개를 두 번)로, bulk 모델은 각각 약 1,150만 개(57.5만 개를 20번)로 이 게임을 했습니다.",
     targets: { presence: ["Presence", "발현됐나? 정확도(%)"], order: ["Order", "두 유전자 중 어느 쪽이 높나? 정확도(%)"], value: ["Value", "얼마나 높나? 유전자별 R² 중앙값(×100)"] },
-    betGain: "먼저 걸어 보세요. 학습으로 가장 많이 오를 레시피는?", train: "학습시키기 ▶", again: "다시 보기",
+    betGain: "먼저 걸어 보세요. 학습으로 가장 많이 오를 것 같은 레시피를 왼쪽에서 누른 뒤 학습시키세요.", train: "학습시키기 ▶", again: "다시 보기",
+    pickFirst: "먼저 왼쪽에서 레시피 이름을 눌러 고르세요.",
     random: "무작위 가중치", trained: "학습 후", baselines: "점선: 전체 유전자를 쓰는 단순 기준",
     topScore: "최고 점수", topGain: "최대 상승",
     gainResult: (p, g, gv, t, tv) => `${p}에 걸었습니다. 최대 상승은 ${g}(${gv}), 최고 점수는 ${t}(${tv})입니다.`,
@@ -151,7 +152,8 @@
     tally: (n, r) => `Your answers: ${n} · right: ${r}`,
     scale: "Each single-cell model played this game on 40 million cell profiles (20 million cells, twice). Each bulk model played on about 11.5 million (575,000 profiles, 20 times).",
     targets: { presence: ["Presence", "Is the gene expressed? Accuracy (%)"], order: ["Order", "Which of two genes is higher? Accuracy (%)"], value: ["Value", "How high is the gene? Median R² (×100)"] },
-    betGain: "Bet first: which recipe will gain the most from training?", train: "Train the models ▶", again: "Run again",
+    betGain: "Bet first: tap the recipe you think will gain the most, then train.", train: "Train the models ▶", again: "Run again",
+    pickFirst: "Tap a recipe name on the left first.",
     random: "random weights", trained: "after training", baselines: "dashed: simple baselines on the full gene panel",
     topScore: "Top score", topGain: "Biggest gain",
     gainResult: (p, g, gv, t, tv) => `You bet on ${p}. Biggest gain: ${g} (${gv}). Top score: ${t} (${tv}).`,
@@ -610,6 +612,16 @@
   }
 
   // ---------- Game 2: score or gain ----------
+  // Flash the bet buttons and say what to do when someone presses the main button before betting.
+  function nudge(box, msg) {
+    box.classList.remove("is-nudge");
+    void box.offsetWidth;
+    box.classList.add("is-nudge");
+    clearTimeout(box._nudge);
+    box._nudge = setTimeout(() => box.classList.remove("is-nudge"), 2200);
+    msg.replaceChildren(el("b", { class: "tm-hint" }, "↑ " + T.pickFirst));
+  }
+
   function gameProbe(root) {
     let mod = "sc", target = "value", betOn = null;
     const done = {}, msgs = {};
@@ -645,7 +657,7 @@
         const row = g.rows[r];
         const u0 = row.u - row.ug;
         const dot0 = el("span", { class: "tm-dot0", style: `left:${g.x(u0)}%;--c:${COLOR[r]}`, title: `${T.random}: ${fx(row.score - row.gain, 1)}` });
-        const dot1 = el("span", { class: "tm-dot1", style: `left:${g.x(revealed && !animate ? row.u : u0)}%;--c:${COLOR[r]}`, title: `${T.trained}: ${fx(row.score, 1)}` });
+        const dot1 = el("span", { class: `tm-dot1 ${revealed ? "" : "is-pre"}`, style: `left:${g.x(revealed && !animate ? row.u : u0)}%;--c:${COLOR[r]}`, title: `${T.trained}: ${fx(row.score, 1)}` });
         const bar = el("span", { class: "tm-trail", style: `left:${Math.min(g.x(u0), g.x(revealed && !animate ? row.u : u0))}%;width:${revealed && !animate ? Math.abs(g.x(row.u) - g.x(u0)) : 0}%;--c:${COLOR[r]}` });
         const badges = el("span", { class: "tm-badges" });
         if (revealed) {
@@ -664,7 +676,6 @@
         el("div", { class: "tm-axis" }, ...Object.entries(g.base).sort((a, b) => a[1][g.ti] - b[1][g.ti]).map(([n, v], i) => el("span", { class: `tm-base-label ${i % 2 ? "is-low" : ""}`, style: `left:${g.x(v[g.ti])}%` }, `${n} ${fx(v[g.ti], 1)}`))),
         el("p", { class: "tm-legend" }, el("span", { class: "tm-key0" }), ` ${T.random}  `, el("span", { class: "tm-key1" }), ` ${T.trained}  ·  ${T.baselines}`));
       btn.textContent = revealed ? T.again : T.train;
-      btn.disabled = !revealed && !betOn;
       if (animate) {
         [...lanes.children].forEach((lane, i) => {
           const a = lane._anim;
@@ -683,6 +694,7 @@
       const names = Object.keys(g.rows);
       const topG = names.reduce((a, b) => (g.rows[b].ug > g.rows[a].ug ? b : a));
       const topS = names.reduce((a, b) => (g.rows[b].u > g.rows[a].u ? b : a));
+      if (!(key() in done) && !betOn) { nudge(lanes, result); return; }
       if (!(key() in done)) {
         const won = betOn === topG;
         done[key()] = true;
@@ -850,7 +862,8 @@
     });
     stageBox.append(el("span", { class: "tm-ctrl-label" }, T.checkpoint), el("div", { class: "tm-stage-track" }, range, ticks), playBtn);
     lockBtn.addEventListener("click", () => {
-      if (!bet || task in locked) return;
+      if (task in locked) return;
+      if (!bet) { nudge(root.querySelector(".tm-bump-col"), result); return; }
       const d = DATA_.logme[task];
       const names = Object.keys(d.recipes);
       const fr = rankDesc(names, (r) => d.recipes[r].final);
@@ -902,7 +915,6 @@
       prompt.textContent = hidden ? T.pickScout : "";
       bump.update({ left, right, hideRight: hidden, bet: lk ? lk.id : bet, leftTitle: T.logmeNow(T.stages[stage]), rightTitle: T.finalRank });
       lockBtn.textContent = bet && !lk ? T.lock(bet, T.stages[stage]) : T.lock("…", T.stages[stage]);
-      lockBtn.disabled = !bet || !!lk;
       lockBtn.hidden = !!lk;
       [...ticks.children].forEach((b, i) => b.classList.toggle("is-on", i === stage));
       const rho = d.rho[stage];

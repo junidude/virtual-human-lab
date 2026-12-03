@@ -271,6 +271,10 @@
 .tm-dot0, .tm-dot1 { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; }
 .tm-dot0 { border: 2.5px solid var(--c); background: #fff; }
 .tm-dot1 { z-index: 2; background: var(--c); box-shadow: 0 0 0 3px #fff; }
+.tm-dot1.is-pre { opacity: 0; }
+@keyframes tm-nudge { 50% { border-color: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 35%, transparent); } }
+.tm-lanes.is-nudge .tm-lane-name:not(:disabled), .tm-bump-col.is-nudge .tm-bump-item { animation: tm-nudge 0.7s ease-in-out 3; }
+.tm-hint { color: var(--blue); }
 .tm-trail { position: absolute; top: 50%; height: 6px; margin-top: -3px; border-radius: 3px; background: color-mix(in srgb, var(--c) 45%, transparent); }
 .tm-lane-read { grid-area: read; font-family: var(--font-mono); font-size: 13.5px; font-weight: 600; text-align: right; }
 .tm-badges { grid-area: badge; display: flex; gap: 6px; }
@@ -483,5 +487,6 @@ button.tm-bump-item:hover { border-color: var(--c); }
   .tm-tok, .tm-chip { animation: none; }
   .tm-tok.is-mask { animation: none; }
   .tm-bump-item, .tm-qa-dot, .tm-qa-bar { transition: none; }
+  .tm-lanes.is-nudge .tm-lane-name:not(:disabled), .tm-bump-col.is-nudge .tm-bump-item { animation: none; border-color: var(--c); }
   .tm-slot:has([style*="--c"]) .tm-slot-cable { animation: none; }
 }
