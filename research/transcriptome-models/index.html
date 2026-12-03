@@ -44,8 +44,8 @@
         <a href="/research/#transcriptome-models" class="back">← Research</a>
         <h1>Transcriptome Models</h1>
         <p>We trained ten RNA models on the same data and changed one thing: how each model reads a sample and what it has to guess. Play their training games, bet on the winners, and see whether one test predicts the next.</p>
-        <p class="tm-status">Manuscript under review · private copy on request</p>
-        <div class="btn-group"><a class="btn btn-primary" href="#play">Start playing</a><a class="btn btn-secondary" href="/papers/#transcriptome-models">Request a private copy</a></div>
+        <p class="tm-status">Manuscript under review on OpenReview</p>
+        <div class="btn-group"><a class="btn btn-primary" href="#play">Start playing</a><a class="btn btn-secondary" href="https://openreview.net/forum?id=4GfA56qfHi" target="_blank" rel="noopener">Read the paper on OpenReview ↗</a></div>
       </header>
       <div class="tm-facts"><div class="tm-fact"><strong>10</strong><span>models: 6 single-cell, 4 bulk</span></div><div class="tm-fact"><strong>20M</strong><span>cells in the single-cell corpus</span></div><div class="tm-fact"><strong>575k</strong><span>profiles in the bulk corpus</span></div><div class="tm-fact"><strong>8 × 512</strong><span>layers × width, the same for every model</span></div><div class="tm-fact"><strong>3</strong><span>training runs per model</span></div></div>
       <ol class="tm-map"><li><a href="#play"><b>1</b>Be the model</a></li><li><a href="#probe"><b>2</b>Score or gain?</a></li><li><a href="#biology"><b>3</b>Probe champion vs biology</a></li><li><a href="#scout"><b>4</b>Scout early</a></li><li><a href="#qa"><b>5</b>Plug into a language model</a></li><li><a href="#scorecard"><b>★</b>Your scorecard</a></li></ol>
@@ -85,7 +85,7 @@
         <details><summary>How the models were trained</summary><p>Single-cell models trained on 20 million human cells from the CZ CELLxGENE Census and bulk models on about 575,000 profiles from PreBULK, each with a shared vocabulary of 20,053 genes. Every model has eight layers and width 512. Single-cell models trained for two epochs and bulk models for twenty, with a batch of 64 profiles, three times each (seeds 7, 17 and 27). We kept the checkpoint with the lowest validation loss, and the models stayed frozen in every test.</p></details>
         <details><summary>What the numbers mean</summary><p>Scores are means of three training runs. Gain is computed within each run, then averaged. Probe scores and macro-F1 are multiplied by 100; perturbation scores are Pearson correlations. On this page, the random-weight score is the score minus the gain. Ranks compare models within one test only.</p></details>
         <details><summary>Limits</summary><p>The recipes are adapted from published models, not copies of them, and all share one size, so the results describe these recipes at this scale. The LogME analysis is retrospective. The question-answering comparison used one training run per model, and none of its correlations survived correction for multiple comparisons. The samples in Game 1 are illustrative.</p></details>
-        <p style="margin-top:18px"><a class="link" href="/papers/#transcriptome-models">Request a private copy of the manuscript →</a></p>
+        <p style="margin-top:18px"><a class="link" href="https://openreview.net/forum?id=4GfA56qfHi" target="_blank" rel="noopener">Read the manuscript on OpenReview ↗</a></p>
       </section>
       <a class="tm-chip" href="#scorecard" data-tm-chip hidden></a>
     </main>

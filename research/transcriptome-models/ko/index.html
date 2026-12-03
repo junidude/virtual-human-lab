@@ -44,8 +44,8 @@
         <a href="/research/ko/#transcriptome-models" class="back">← 연구</a>
         <h1>Transcriptome Models</h1>
         <p>RNA 모델 10개를 같은 데이터로 학습시키고 한 가지만 바꿨습니다. 샘플을 어떻게 읽고, 무엇을 맞히게 하는지입니다. 모델의 학습 게임을 직접 해 보고, 어느 모델이 이길지 걸어 보고, 한 시험이 다음 시험을 예측하는지 확인해 보세요.</p>
-        <p class="tm-status">원고 심사 중 · 비공개 사본 요청 가능</p>
-        <div class="btn-group"><a class="btn btn-primary" href="#play">게임 시작</a><a class="btn btn-secondary" href="/papers/ko/#transcriptome-models">비공개 사본 요청</a></div>
+        <p class="tm-status">OpenReview에서 원고 심사 중</p>
+        <div class="btn-group"><a class="btn btn-primary" href="#play">게임 시작</a><a class="btn btn-secondary" href="https://openreview.net/forum?id=4GfA56qfHi" target="_blank" rel="noopener">OpenReview에서 논문 보기 ↗</a></div>
       </header>
       <div class="tm-facts"><div class="tm-fact"><strong>10</strong><span>모델: 단일세포 6, bulk 4</span></div><div class="tm-fact"><strong>2,000만</strong><span>단일세포 corpus의 세포</span></div><div class="tm-fact"><strong>57.5만</strong><span>bulk corpus의 프로필</span></div><div class="tm-fact"><strong>8 × 512</strong><span>층 × 폭, 모든 모델 동일</span></div><div class="tm-fact"><strong>3번</strong><span>모델마다 학습 반복</span></div></div>
       <ol class="tm-map"><li><a href="#play"><b>1</b>모델 되어 보기</a></li><li><a href="#probe"><b>2</b>점수냐 상승이냐</a></li><li><a href="#biology"><b>3</b>probe 1위 vs 생물학</a></li><li><a href="#scout"><b>4</b>일찍 골라 보기</a></li><li><a href="#qa"><b>5</b>언어 모델에 꽂기</a></li><li><a href="#scorecard"><b>★</b>내 성적표</a></li></ol>
@@ -85,7 +85,7 @@
         <details><summary>모델 학습 방법</summary><p>단일세포 모델은 CZ CELLxGENE Census의 사람 세포 2,000만 개로, bulk 모델은 PreBULK의 프로필 약 57.5만 개로 학습했습니다. 두 쪽 모두 유전자 20,053개의 공통 어휘를 씁니다. 모든 모델은 8층, 폭 512입니다. 단일세포 모델은 2 epoch, bulk 모델은 20 epoch 동안 batch 64로 학습했고, 모델마다 세 번(seed 7, 17, 27) 반복했습니다. 검증 손실이 가장 낮은 checkpoint를 썼고, 모든 시험에서 모델은 고정했습니다.</p></details>
         <details><summary>숫자 읽는 법</summary><p>점수는 세 번 학습한 평균입니다. 상승은 학습마다 계산한 뒤 평균했습니다. Probe 점수와 macro-F1은 100을 곱했고, 교란 점수는 Pearson 상관입니다. 이 페이지의 무작위 가중치 점수는 점수에서 상승을 뺀 값입니다. 순위는 한 시험 안에서만 비교합니다.</p></details>
         <details><summary>한계</summary><p>레시피는 기존 모델을 본뜬 것이지 그대로 옮긴 것이 아니고, 모두 같은 크기입니다. 결과는 이 크기의 이 레시피들에 대한 것입니다. LogME 분석은 사후 분석입니다. 질의응답 비교는 모델마다 한 번씩만 학습했고, 그 상관 중 다중 비교 보정을 통과한 것은 없습니다. 게임 1의 샘플은 설명용입니다.</p></details>
-        <p style="margin-top:18px"><a class="link" href="/papers/ko/#transcriptome-models">원고 비공개 사본 요청 →</a></p>
+        <p style="margin-top:18px"><a class="link" href="https://openreview.net/forum?id=4GfA56qfHi" target="_blank" rel="noopener">OpenReview에서 원고 보기 ↗</a></p>
       </section>
       <a class="tm-chip" href="#scorecard" data-tm-chip hidden></a>
     </main>
