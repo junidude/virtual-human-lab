@@ -18,7 +18,7 @@ Then open `http://localhost:4173`.
 - `/research/pbisc-diffusion/one-cell/` and its `/ko/` page — interactive step-by-step view of one generated cell
 - `/research/transcriptome-models/` and its `/ko/` page — five games on the Transcriptome Models manuscript: play each recipe's training game on an illustrative sample, bet on probe gains, task winners and early LogME picks, plug RNA models into a language model, and keep a scorecard
 - `/research/talk/` and `/research/talk/ko/` — TALK playground: recorded RNA-LLM answers for real cells (data from `python tools/make_talk_demo.py`)
-- `/research/case2rl/` and `/research/case2rl/ko/` — case2RL: DiagnosisBench, 50 recorded AI doctor visits to replay, with a diagnosis guess, the test bill and the traps
+- `/research/case2rl/` and `/research/case2rl/ko/` — case2RL: a trajectory reader for the 50 DiagnosisBench visits (case list, timeline strip with the test bill, steps, summary, quiz mode), then the bill, the traps and the cast
 - `/research/case2rl/review/` and its `/ko/` page — two recorded rollouts, blinded labels, turn-level review, browser snapshots and JSON import/export
 - `/papers/` and `/papers/ko/` — manuscript listings, cover images and private-copy requests by email draft
 - `/blog/` and `/blog/ko/` — signed essays on research direction

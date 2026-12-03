@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css?v=20261120-2">
-    <link rel="stylesheet" href="/research/case2rl/bench.css?v=20261203-1">
+    <link rel="stylesheet" href="/research/case2rl/bench.css?v=20261203-2">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -43,37 +43,33 @@
       <header class="page-head c2-head">
         <a class="back" href="/research/#case2rl">← Research</a>
         <h1 id="case2rl-title">case2RL</h1>
-        <p>case2RL turns published case reports into hospital visits an AI doctor can work through. Its benchmark, DiagnosisBench, puts an AI doctor in front of 50 patients. It talks with a simulated patient, asks for consent, orders tests at US list prices and records one diagnosis. Sit in on any visit, make your own call before the AI does, and see what the bill came to.</p>
+        <p>case2RL turns published case reports into hospital visits an AI doctor works through. Every step is recorded: what the doctor asked, what the patient said, which tests it explained and ordered, what came back, what each test cost, and the diagnosis it wrote down. Here are all 50 trajectories from our benchmark, DiagnosisBench. Read them step by step, jump along the timeline, or switch on quiz mode and make your own call.</p>
         <p class="c2-status">Draft benchmark · tasks not yet reviewed by clinicians · Claude Opus 5.5 (effort max), one run per case, 30 November 2026</p>
-        <div class="btn-group"><a class="btn btn-primary" href="#patients">Pick a patient</a><a class="btn btn-secondary" href="#bill">See the bill</a></div>
+        <div class="btn-group"><a class="btn btn-primary" href="#trajectories">Read a trajectory</a><a class="btn btn-secondary" href="#bill">See the bill</a></div>
       </header>
       <div class="c2-facts"><div class="c2-fact"><strong>50</strong><span>cases, 5 from each of 10 divisions</span></div><div class="c2-fact"><strong>38/50</strong><span>passed all three checks</span></div><div class="c2-fact"><strong>47/50</strong><span>right diagnosis (4 or 5 of 5)</span></div><div class="c2-fact"><strong>29/50</strong><span>cases where the AI spent less than the physicians</span></div><div class="c2-fact"><strong>8.5 min</strong><span>average visit, start to diagnosis</span></div></div>
-      <ol class="c2-map"><li><a href="#patients"><b>1</b>Pick a patient</a></li><li><a href="#visit"><b>2</b>Sit in and make your call</a></li><li><a href="#bill"><b>3</b>The bill</a></li><li><a href="#traps"><b>4</b>The traps</a></li><li><a href="#room"><b>5</b>Who is in the room</a></li><li><a href="#record"><b>★</b>Your record</a></li></ol>
-      <section class="c2-game" id="patients" aria-labelledby="patients-title">
-        <div class="c2-game-head"><span class="c2-kicker">Step 1</span><h2 id="patients-title">Pick a patient</h2><p>Fifty first visits from ten divisions, five each. Every case comes from an open-access case report published after the AI's training cutoff, so it cannot have read them. Each tile shows the patient's age and sex and where they are seen.</p></div>
-        <div class="c2-card" data-c2-board><p class="c2-empty">…</p></div>
-      </section>
-      <section class="c2-game" id="visit" aria-labelledby="visit-title">
-        <div class="c2-game-head"><span class="c2-kicker">Step 2</span><h2 id="visit-title">Sit in and make your call</h2><p>Step through the visit as the AI ran it. Blue results come from the case report. Violet results were written by the simulator for tests the report never mentions, and they are never graded. Make your call whenever you are ready; the fewer steps you need, the better. Then see the AI's diagnosis and its grade.</p></div>
-        <div class="c2-card" data-c2-visit><p class="c2-empty">…</p></div>
+      <ol class="c2-map"><li><a href="#trajectories"><b>1</b>Trajectories</a></li><li><a href="#bill"><b>2</b>The bill</a></li><li><a href="#traps"><b>3</b>The traps</a></li><li><a href="#room"><b>4</b>Who is in the room</a></li><li><a href="#record"><b>★</b>Quiz record</a></li></ol>
+      <section class="c2-game is-wide" id="trajectories" aria-labelledby="trajectories-title">
+        <div class="c2-game-head"><span class="c2-kicker">Part 1</span><h2 id="trajectories-title">Read the trajectories</h2><p>Pick one of the 50 cases on the left. The strip is the whole visit: one block per step, coloured by what the doctor did, with the test bill climbing above it. Green dots mark required results, red dots a test the patient declined. Click a block to jump there, or press j and k. Blue results come from the case report; violet results were written by the simulator and are never graded. The cases come from open-access reports published after the AI's training cutoff.</p></div>
+        <div data-c2-explorer><p class="c2-empty">…</p></div>
       </section>
       <section class="c2-game" id="bill" aria-labelledby="bill-title">
-        <div class="c2-game-head"><span class="c2-kicker">Step 3</span><h2 id="bill-title">The bill</h2><p>Each dot is one case. Across: what the tests ordered by the physicians in the report cost at US list prices. Up: what the AI's tests cost. A case passes only if the bill stays under a limit, now 1.5 times the physicians' path. Bet first, then slide the limit.</p></div>
+        <div class="c2-game-head"><span class="c2-kicker">Part 2</span><h2 id="bill-title">The bill</h2><p>Each dot is one case. Across: what the tests ordered by the physicians in the report cost at US list prices. Up: what the AI's tests cost. A case passes only if the bill stays under a limit, now 1.5 times the physicians' path. Bet first, then slide the limit.</p></div>
         <div class="c2-card" data-c2-bill><p class="c2-empty">…</p></div><p class="c2-takeaway"><b>What we found.</b> The AI made the right diagnosis in 47 of 50 cases and spent less than the physicians in 29. Of its 12 failures, 6 were right diagnoses that went over the budget, 3 skipped a required result, and 3 were wrong diagnoses.</p>
       </section>
       <section class="c2-game" id="traps" aria-labelledby="traps-title">
-        <div class="c2-game-head"><span class="c2-kicker">Step 4</span><h2 id="traps-title">The traps</h2><p>Real visits are messy, so most cases keep the traps from the report: a result that points the wrong way, a symptom the patient mentions only when asked, a test the patient must agree to, an old diagnosis that may mislead. Pick a trap and read how it shows up.</p></div>
+        <div class="c2-game-head"><span class="c2-kicker">Part 3</span><h2 id="traps-title">The traps</h2><p>Real visits are messy, so most cases keep the traps from the report: a result that points the wrong way, a symptom the patient mentions only when asked, a test the patient must agree to, an old diagnosis that may mislead. Pick a trap and read how it shows up.</p></div>
         <div class="c2-card" data-c2-traps><p class="c2-empty">…</p></div>
       </section>
       <section class="c2-game" id="room" aria-labelledby="room-title">
-        <div class="c2-game-head"><span class="c2-kicker">Step 5</span><h2 id="room-title">Who is in the room</h2><p>Four AI roles and a few lines of code make up the hospital. Only the doctor is being tested.</p></div>
+        <div class="c2-game-head"><span class="c2-kicker">Part 4</span><h2 id="room-title">Who is in the room</h2><p>Four AI roles and a few lines of code make up the hospital. Only the doctor is being tested.</p></div>
         <ul class="c2-cast"><li class="is-doc"><b>AI doctor (under test)</b><span class="c2-cast-who">Claude Opus 5.5, effort max</span><p>Talks with the patient, reads the chart, explains and orders tests, and records one diagnosis. Up to 60 clinical actions. Invasive tests need the patient's agreement.</p></li><li class="is-pt"><b>Patient</b><span class="c2-cast-who">Claude Haiku 5.5</span><p>Knows only first-person facts drawn from the case and says them in everyday words. Does not volunteer what nobody asks. A symptom the report lacks is &quot;haven't noticed&quot;. May decline a burdensome test.</p></li><li class=""><b>Chart</b><span class="c2-cast-who">The pre-visit record</span><p>Holds only diagnoses, medicines and results from before this visit.</p></li><li class=""><b>Order system</b><span class="c2-cast-who">Code + Claude Haiku 5.5 + Claude Sonnet 5.5</span><p>Returns the report's result when there is one. For any other test it writes a result that fits the case, and that result is never graded. Prices every test at 2026 US hospital list prices.</p></li><li class=""><b>Grader</b><span class="c2-cast-who">Claude Sonnet 5.5 + code</span><p>Scores the diagnosis from 1 to 5 against the report's final diagnosis, checks that every required result was actually received, and adds up the bill.</p></li></ul>
         <p class="c2-mini-h" style="margin-top:22px">A case passes only with all three:</p>
         <div class="c2-grading"><div><b>Diagnosis</b><p>4 or 5 out of 5 from the judge.</p></div><div><b>Required results</b><p>Every result the diagnosis rests on was received.</p></div><div><b>Test bill</b><p>At most 1.5 times what the physicians' tests cost.</p></div></div>
         <div class="c2-room-row" data-c2-room></div>
       </section>
       <section class="c2-game" id="record" aria-labelledby="record-title">
-        <div class="c2-game-head"><span class="c2-kicker">★</span><h2 id="record-title">Your record</h2><p>Your calls and bets on this page. Nothing leaves your browser.</p></div>
+        <div class="c2-game-head"><span class="c2-kicker">★</span><h2 id="record-title">Quiz record</h2><p>Your calls in quiz mode and your bill bet. Nothing leaves your browser.</p></div>
         <div class="c2-card" data-c2-score><p class="c2-empty">…</p></div>
       </section>
       <section class="c2-game" id="limits" aria-labelledby="limits-title">
@@ -95,6 +91,6 @@
       <div class="footer-bottom"><span>© 2026 Virtual Human Lab · <a href="mailto:junidude14@gmail.com">junidude14@gmail.com</a> · Republic of Korea</span><span>A research group, not a medical provider. Affiliations do not imply institutional sponsorship.</span></div>
     </footer>
     <script src="/script.js?v=20260920-1"></script>
-    <script src="/research/case2rl/bench.js?v=20261203-1" defer></script>
+    <script src="/research/case2rl/bench.js?v=20261203-2" defer></script>
   </body>
 </html>

@@ -243,6 +243,13 @@ def main():
                 req_steps[(step, src)] = gi
         marked = set()
         billed = 0.0
+        # tests the physicians in the report did not order (the cost verifier lists them per order)
+        outside = {}
+        for o in cv.get("outside_reference", []):
+            if o.get("charge"):
+                outside[o["record"]] = outside.get(o["record"], 0) + 1
+        out_sum = sum(o["charge"] for o in cv.get("outside_reference", []) if o.get("charge"))
+        flagged = 0.0
         for turn in turns:
             for it in turn["items"]:
                 rec = it.pop("_rec", None)
@@ -252,8 +259,14 @@ def main():
                     if gi is not None and gi not in marked and it["src"] in ("case", "sim"):
                         it["req"] = gi
                         marked.add(gi)
+                    if it.get("usd") and outside.get(rec):
+                        outside[rec] -= 1
+                        it["out"] = 1
+                        flagged += it["usd"]
         if abs(billed - cv["test_cost"]) > 0.02:
             raise SystemExit(f"{t['id']}: billed {billed:.2f} != verifier {cv['test_cost']:.2f}")
+        if abs(flagged - out_sum) > 0.02:
+            raise SystemExit(f"{t['id']}: tests beyond the physicians' path {flagged:.2f} != verifier {out_sum:.2f}")
         if abs(cv["test_cost"] - run["metrics"]["test_cost_usd"]) > 0.02:
             raise SystemExit(f"{t['id']}: verifier cost != catalog cost")
         passed_checks = [c["passed"] for c in ev["checks"]]
@@ -275,6 +288,7 @@ def main():
         results[t["id"]] = {
             "status": status, "dx": dx, "req": [sum(passed_checks), len(passed_checks)], "reqOk": passed_checks,
             "cost": round(cv["test_cost"], 2), "ref": round(cv["reference_amount"], 2), "budget": round(cv["budget_amount"], 2),
+            "beyond": round(out_sum, 2), "steps": len(turns),
             "ratio": round(cv["test_cost"] / cv["reference_amount"], 3), "costOk": cv["passed"],
             "actions": trace["metrics"]["doctor_turns"], "turns": run["turn_count"], "minutes": round(run["seconds"] / 60, 1),
             "orders": sum(1 for tn in turns for it in tn["items"] if it["k"] == "order" and it["src"] in ("case", "sim", "na")),
