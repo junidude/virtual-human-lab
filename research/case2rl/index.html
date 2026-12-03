@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>case2RL | Virtual Human Lab</title>
-    <meta name="description" content="A research prototype for turning case reports into sequential diagnostic environments.">
+    <meta name="description" content="Sit in on 50 AI doctor visits built from published case reports, make your own diagnosis, and see what the tests cost.">
     <meta property="og:title" content="case2RL | Virtual Human Lab">
-    <meta property="og:description" content="A research prototype for turning case reports into sequential diagnostic environments.">
+    <meta property="og:description" content="Sit in on 50 AI doctor visits built from published case reports, make your own diagnosis, and see what the tests cost.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.virtualhumanlab.com/research/case2rl/">
     <meta property="og:locale" content="en_US">
@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css?v=20261120-2">
-    <link rel="stylesheet" href="/research/case2rl/case2rl.css?v=20260921-2">
+    <link rel="stylesheet" href="/research/case2rl/bench.css?v=20261203-1">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -39,65 +39,50 @@
     </header>
 
 
-    <main id="main">
-      <section class="page-head" aria-labelledby="case2rl-title">
+    <main id="main" class="c2">
+      <header class="page-head c2-head">
         <a class="back" href="/research/#case2rl">← Research</a>
         <h1 id="case2rl-title">case2RL</h1>
-        <p>Preserve the evidence. Generate missing responses. Inspect the reward.</p>
-        <p class="meta">Research prototype</p>
+        <p>case2RL turns published case reports into hospital visits an AI doctor can work through. Its benchmark, DiagnosisBench, puts an AI doctor in front of 50 patients. It talks with a simulated patient, asks for consent, orders tests at US list prices and records one diagnosis. Sit in on any visit, make your own call before the AI does, and see what the bill came to.</p>
+        <p class="c2-status">Draft benchmark · tasks not yet reviewed by clinicians · Claude Opus 5.5 (effort max), one run per case, 30 November 2026</p>
+        <div class="btn-group"><a class="btn btn-primary" href="#patients">Pick a patient</a><a class="btn btn-secondary" href="#bill">See the bill</a></div>
+      </header>
+      <div class="c2-facts"><div class="c2-fact"><strong>50</strong><span>cases, 5 from each of 10 divisions</span></div><div class="c2-fact"><strong>38/50</strong><span>passed all three checks</span></div><div class="c2-fact"><strong>47/50</strong><span>right diagnosis (4 or 5 of 5)</span></div><div class="c2-fact"><strong>29/50</strong><span>cases where the AI spent less than the physicians</span></div><div class="c2-fact"><strong>8.5 min</strong><span>average visit, start to diagnosis</span></div></div>
+      <ol class="c2-map"><li><a href="#patients"><b>1</b>Pick a patient</a></li><li><a href="#visit"><b>2</b>Sit in and make your call</a></li><li><a href="#bill"><b>3</b>The bill</a></li><li><a href="#traps"><b>4</b>The traps</a></li><li><a href="#room"><b>5</b>Who is in the room</a></li><li><a href="#record"><b>★</b>Your record</a></li></ol>
+      <section class="c2-game" id="patients" aria-labelledby="patients-title">
+        <div class="c2-game-head"><span class="c2-kicker">Step 1</span><h2 id="patients-title">Pick a patient</h2><p>Fifty first visits from ten divisions, five each. Every case comes from an open-access case report published after the AI's training cutoff, so it cannot have read them. Each tile shows the patient's age and sex and where they are seen.</p></div>
+        <div class="c2-card" data-c2-board><p class="c2-empty">…</p></div>
       </section>
-
-      <div class="c2-wrap">
-        <section class="c2-flow" aria-label="From report to environment">
-          <ol><li><span class="c2-number">01</span><strong>Case report</strong><span>PDF</span></li><li><span class="c2-number">02</span><strong>Case config</strong><span>Draft</span></li><li><span class="c2-number">03</span><strong>Checks</strong><span>Schema · source pages</span></li><li><span class="c2-number">04</span><strong>Environment</strong><span>Retrieve · Generate</span></li><li><span class="c2-number">05</span><strong>Reward</strong><span>Score · cost · review</span></li></ol>
-        </section>
-
-
-        <div data-case2rl-study data-story="/research/case2rl/assets/review-v1/story.json?v=20260921-2">
-          <section class="c2-review-invitation" aria-labelledby="review-console-title"><div><span class="c2-eyebrow">ROLLOUT REVIEW</span><h2 id="review-console-title">From evidence to final decision</h2><p>17 + 14 turns · Blinded models · Turn-by-turn review</p><div class="c2-provenance-pills"><span>core</span><span>generated</span><span>mixed</span><span>refused</span></div></div><a class="btn btn-primary" href="/research/case2rl/review/">Review full rollouts ↗</a></section>
-          <section class="c2-section" id="source-case" aria-labelledby="source-case-title"><div class="c2-section-head"><div><span class="c2-eyebrow">01 / CASE REPORT</span><h2 id="source-case-title">The source case</h2></div></div><div class="c2-paper-grid"><figure><img src="/research/case2rl/assets/review-v1/case-schematic.svg" alt="Original schematic · not a patient photograph" width="840" height="540"><figcaption>Original schematic · not a patient photograph</figcaption></figure><article><p class="c2-eyebrow">NEJM · 2009 · 361:511–518</p><h3>Case 24-2009 · A 26-year-old woman with painful swelling of the neck</h3><p>History, laboratory results, neck imaging and tissue findings form the evidence of the environment.</p><p class="c2-original-count">16 history facts · 44 findings · Source-page links</p><p class="c2-paper-authors">Stone JH · Caruso PA · Deshpande V</p><a class="link" href="https://www.nejm.org/doi/10.1056/NEJMcpc0902221" target="_blank" rel="noreferrer">Read the report and original figures ↗</a></article></div></section>
-          <section class="c2-section" id="generation" aria-labelledby="generation-title"><div class="c2-section-head"><div><span class="c2-eyebrow">02 / ENVIRONMENT COMPLETION</span><h2 id="generation-title">An environment beyond the written case</h2></div></div><p>Preserve reported evidence; generate responses for undocumented requests.</p><p class="c2-generation-route">Request → Evidence match → Generate missing items → Check / retry → Cache / ledger</p><div class="c2-generation-inputs"><div><strong>Simulator context</strong><p>Case story · Documented history · Known results · Requested item</p></div><div><strong>Checks & consistency</strong><p>Diagnosis / overlap checks · Up to 2 attempts · Cached within each episode</p></div></div><p data-story-status role="status">Loading recorded runs…</p><div class="c2-missing-examples" data-missing-examples></div><details class="c2-methods"><summary>Inspect mixed and refused responses</summary><div data-extra-examples></div></details><p class="c2-scope-note">Generated values are not observed patient measurements. Current checks look for diagnosis terms and documented-item overlap; clinical consistency still needs review.</p></section>
-          <section class="c2-section" id="reward-design" aria-labelledby="reward-design-title"><div class="c2-section-head"><div><span class="c2-eyebrow">03 / REWARD DESIGN</span><h2 id="reward-design-title">Design the learning signal</h2></div></div><p>Diagnosis · Encounter cost · Unsupported claims and errors</p><p class="c2-formula">R = w<sub>dx</sub> × (score − 1) / 4 − w<sub>cost</sub> × min(1, cost / scale) − Σ penalties</p><h3 class="c2-mini-title">Recorded reward</h3><div class="c2-recorded-rewards" data-recorded-rewards></div><p class="c2-scope-note">Simulator-generated results and unsupported agent claims are reviewed separately. A’s penalty concerns unsupported claims in its final rationale.</p><div class="c2-workbench"><div class="c2-section-head"><h3>Reweight the same runs</h3><button type="button" data-reward-reset>Reset recorded configuration</button></div><div class="c2-weight-inputs"><label>Diagnosis weight<input data-weight="dx_weight" type="number" min="0" max="10" step="0.1" value="3"></label><label>Cost weight<input data-weight="cost_weight" type="number" min="0" max="5" step="0.1" value="0.5"></label><label>Cost scale<input data-weight="cost_scale_usd" type="number" min="1" max="100000" step="100" value="10000"></label><label>Recorded penalty multiplier<input data-weight="penalty_multiplier" type="number" min="0" max="5" step="0.1" value="1"></label></div><div class="c2-whatif" data-whatif role="status" aria-live="polite"></div><p class="c2-scope-note">Illustrative reweighting of fixed rollouts. Recorded rewards and judgements stay unchanged. Modeled prices and weights await calibration.</p></div></section>
-        </div>
-        <details class="c2-synthetic-archive"><summary>Separate synthetic fixture · source facts and saved checks</summary>
-
-        <section class="c2-explorer" id="explorer" data-case2rl data-src="/research/case2rl/assets/synthetic-demo.json?v=20260921-1" aria-labelledby="explorer-title">
-          <div class="c2-section-head"><div><span class="c2-eyebrow">01 / Source facts · Saved checks</span><h2 id="explorer-title">Explore one synthetic case</h2></div><span class="c2-chip">Synthetic case</span></div>
-          <p class="c2-status" data-status role="status">Loading the saved example…</p>
-          <noscript><p class="c2-fallback">JavaScript is off. Browse the source facts and saved responses in the JSON file.</p></noscript>
-          <div class="c2-explorer-body" hidden>
-            <div class="c2-stage">
-              <aside class="c2-context">
-                <div class="c2-opening"><span class="c2-eyebrow">Opening presentation · Source text</span><p data-presentation lang="en"></p><span class="c2-original">Original English</span></div>
-                <div class="c2-reference"><span class="c2-eyebrow">Reference answer</span><button type="button" class="c2-reveal" data-reveal aria-expanded="false" aria-controls="reference-answer">Reveal diagnosis</button><div id="reference-answer" hidden><p data-diagnosis lang="en"></p><small>Synthetic case answer · Hidden from the candidate</small></div></div>
-              </aside>
-              <div class="c2-browser">
-                <div class="c2-controls">
-                  <div class="c2-segment" role="group" aria-label="Explore"><button type="button" data-mode="facts" aria-pressed="true">Source facts</button><button type="button" data-mode="checks" aria-pressed="false">Recorded checks</button></div>
-                  <div class="c2-fields"><label for="case-category">Category<select id="case-category" data-category></select></label><label for="case-item"><span data-item-label>Finding</span><select id="case-item" data-item></select></label></div>
-                </div>
-                <article class="c2-record" aria-live="polite" aria-atomic="true">
-                  <div class="c2-record-meta"><span class="c2-badge" data-record-kind>Source</span><span class="c2-record-id" data-record-id></span><span class="c2-badge c2-protected" data-protected hidden></span></div>
-                  <h3 data-record-title>Select a finding</h3>
-                  <p class="c2-record-caption" data-record-caption>Source text</p>
-                  <p class="c2-record-text" data-record-text lang="en"></p>
-                  <div class="c2-record-foot"><span data-record-foot></span><span>Original English</span></div>
-                </article>
-              </div>
-            </div>
-            <details class="c2-audit"><summary><span>Recorded synthetic checks</span><strong data-audit-total></strong></summary><p>9 core · 6 disclosure · 3 repeat</p><p>Synthetic-fixture checks, not diagnostic accuracy.</p></details>
-          </div>
-          <p class="c2-provenance">case2RL synthetic fixture · Saved audit <span aria-hidden="true">·</span> <a href="/research/case2rl/assets/synthetic-demo.json">Example data (JSON)</a></p>
-        </section>
-
-        </details>
-
-        <section class="c2-section" aria-labelledby="actions-title"><div class="c2-section-head"><div><span class="c2-eyebrow">04 / Environment</span><h2 id="actions-title">Four actions</h2></div></div><ol class="c2-actions"><li><span class="c2-action-number">01</span><h3>Ask</h3><code>ask_patient</code><p>Patient history</p></li><li><span class="c2-action-number">02</span><h3>Examine</h3><code>examine</code><p>Physical findings</p></li><li><span class="c2-action-number">03</span><h3>Test</h3><code>order_tests</code><p>Named investigations</p></li><li><span class="c2-action-number">04</span><h3>Diagnose</h3><code>diagnose</code><p>Final answer</p></li></ol></section>
-
-        <section class="c2-section c2-contract" aria-label="Inside the environment"><div><h2>Inside the environment</h2><dl class="c2-rules"><div><dt>Documented</dt><dd>Source findings, verbatim.</dd></div><div><dt>Undocumented</dt><dd>Generated responses, with configured checks.</dd></div><div><dt>Protected</dt><dd>Exact investigation required.</dd></div><div><dt>Auditable</dt><dd>Source, generated findings, and cost ledger.</dd></div></dl></div><div class="c2-reward"><span class="c2-eyebrow">Review ledger</span><p>Responses · Provenance · Source pages · Cost</p><a class="link" href="/research/case2rl/review/">Inspect every turn →</a><small>This browser · Portable JSON</small></div></section>
-
-        <section class="c2-section" aria-labelledby="status-title"><div class="c2-section-head"><div><span class="c2-eyebrow">05 / Status</span><h2 id="status-title">Project status</h2></div></div><div class="c2-project-status"><div><h3><span class="c2-dot" aria-hidden="true"></span>Implemented</h3><ul><li>Environment</li><li>PDF converter</li><li>Pilot rollouts</li><li>Rollout review UI</li></ul></div><div><h3><span class="c2-dot c2-dot-next" aria-hidden="true"></span>Next</h3><ul><li>Multi-case evaluation</li><li>Clinician review</li><li>Reward calibration</li><li>RL trainer adapter</li></ul></div></div><details class="c2-methods"><summary>Source & scope</summary><p>A published case report, two recorded rollouts, and a separate synthetic example. The PDF converter drafts case settings and checks numbers and page references. Clinical review is pending. No models run on this page.</p></details></section>
-      </div>
+      <section class="c2-game" id="visit" aria-labelledby="visit-title">
+        <div class="c2-game-head"><span class="c2-kicker">Step 2</span><h2 id="visit-title">Sit in and make your call</h2><p>Step through the visit as the AI ran it. Blue results come from the case report. Violet results were written by the simulator for tests the report never mentions, and they are never graded. Make your call whenever you are ready; the fewer steps you need, the better. Then see the AI's diagnosis and its grade.</p></div>
+        <div class="c2-card" data-c2-visit><p class="c2-empty">…</p></div>
+      </section>
+      <section class="c2-game" id="bill" aria-labelledby="bill-title">
+        <div class="c2-game-head"><span class="c2-kicker">Step 3</span><h2 id="bill-title">The bill</h2><p>Each dot is one case. Across: what the tests ordered by the physicians in the report cost at US list prices. Up: what the AI's tests cost. A case passes only if the bill stays under a limit, now 1.5 times the physicians' path. Bet first, then slide the limit.</p></div>
+        <div class="c2-card" data-c2-bill><p class="c2-empty">…</p></div><p class="c2-takeaway"><b>What we found.</b> The AI made the right diagnosis in 47 of 50 cases and spent less than the physicians in 29. Of its 12 failures, 6 were right diagnoses that went over the budget, 3 skipped a required result, and 3 were wrong diagnoses.</p>
+      </section>
+      <section class="c2-game" id="traps" aria-labelledby="traps-title">
+        <div class="c2-game-head"><span class="c2-kicker">Step 4</span><h2 id="traps-title">The traps</h2><p>Real visits are messy, so most cases keep the traps from the report: a result that points the wrong way, a symptom the patient mentions only when asked, a test the patient must agree to, an old diagnosis that may mislead. Pick a trap and read how it shows up.</p></div>
+        <div class="c2-card" data-c2-traps><p class="c2-empty">…</p></div>
+      </section>
+      <section class="c2-game" id="room" aria-labelledby="room-title">
+        <div class="c2-game-head"><span class="c2-kicker">Step 5</span><h2 id="room-title">Who is in the room</h2><p>Four AI roles and a few lines of code make up the hospital. Only the doctor is being tested.</p></div>
+        <ul class="c2-cast"><li class="is-doc"><b>AI doctor (under test)</b><span class="c2-cast-who">Claude Opus 5.5, effort max</span><p>Talks with the patient, reads the chart, explains and orders tests, and records one diagnosis. Up to 60 clinical actions. Invasive tests need the patient's agreement.</p></li><li class="is-pt"><b>Patient</b><span class="c2-cast-who">Claude Haiku 5.5</span><p>Knows only first-person facts drawn from the case and says them in everyday words. Does not volunteer what nobody asks. A symptom the report lacks is &quot;haven't noticed&quot;. May decline a burdensome test.</p></li><li class=""><b>Chart</b><span class="c2-cast-who">The pre-visit record</span><p>Holds only diagnoses, medicines and results from before this visit.</p></li><li class=""><b>Order system</b><span class="c2-cast-who">Code + Claude Haiku 5.5 + Claude Sonnet 5.5</span><p>Returns the report's result when there is one. For any other test it writes a result that fits the case, and that result is never graded. Prices every test at 2026 US hospital list prices.</p></li><li class=""><b>Grader</b><span class="c2-cast-who">Claude Sonnet 5.5 + code</span><p>Scores the diagnosis from 1 to 5 against the report's final diagnosis, checks that every required result was actually received, and adds up the bill.</p></li></ul>
+        <p class="c2-mini-h" style="margin-top:22px">A case passes only with all three:</p>
+        <div class="c2-grading"><div><b>Diagnosis</b><p>4 or 5 out of 5 from the judge.</p></div><div><b>Required results</b><p>Every result the diagnosis rests on was received.</p></div><div><b>Test bill</b><p>At most 1.5 times what the physicians' tests cost.</p></div></div>
+        <div class="c2-room-row" data-c2-room></div>
+      </section>
+      <section class="c2-game" id="record" aria-labelledby="record-title">
+        <div class="c2-game-head"><span class="c2-kicker">★</span><h2 id="record-title">Your record</h2><p>Your calls and bets on this page. Nothing leaves your browser.</p></div>
+        <div class="c2-card" data-c2-score><p class="c2-empty">…</p></div>
+      </section>
+      <section class="c2-game" id="limits" aria-labelledby="limits-title">
+        <div class="c2-game-head"><h2 id="limits-title">What this is and is not</h2></div>
+        <ul class="c2-limits"><li>The 50 tasks and their required results are drafts that clinicians have not yet reviewed.</li><li>Each case was run once, so a single case's result can change by chance.</li><li>Results the simulator writes are never graded. A right diagnosis reached another way still fails if a required result is missing.</li><li>This is a research benchmark, not medical advice.</li></ul>
+        <p class="c2-more-info">Cases are adapted from open-access case reports under CC BY 4.0. Each visit names and links its source.</p>
+        <p class="c2-more-info" id="source-case">Earlier prototype (September 2026): <a href="/research/case2rl/review/">the turn-by-turn rollout review of one case ↗</a></p>
+      </section>
+      <noscript><p class="c2-game">Turn on JavaScript to sit in on the visits.</p></noscript>
     </main>
 
     <footer class="site-footer">
@@ -110,6 +95,6 @@
       <div class="footer-bottom"><span>© 2026 Virtual Human Lab · <a href="mailto:junidude14@gmail.com">junidude14@gmail.com</a> · Republic of Korea</span><span>A research group, not a medical provider. Affiliations do not imply institutional sponsorship.</span></div>
     </footer>
     <script src="/script.js?v=20260920-1"></script>
-    <script src="/research/case2rl/case2rl.js?v=20260922-copy-7ceee853dc" defer></script>
+    <script src="/research/case2rl/bench.js?v=20261203-1" defer></script>
   </body>
 </html>

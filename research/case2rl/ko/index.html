@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>case2RL | Virtual Human Lab</title>
-    <meta name="description" content="증례 보고를 순차적 진단 환경으로 바꾸는 연구 프로토타입.">
+    <meta name="description" content="공개 증례 보고로 만든 AI 의사 진료 50건을 지켜보고, 직접 진단해 보고, 검사비를 비교해 보세요.">
     <meta property="og:title" content="case2RL | Virtual Human Lab">
-    <meta property="og:description" content="증례 보고를 순차적 진단 환경으로 바꾸는 연구 프로토타입.">
+    <meta property="og:description" content="공개 증례 보고로 만든 AI 의사 진료 50건을 지켜보고, 직접 진단해 보고, 검사비를 비교해 보세요.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.virtualhumanlab.com/research/case2rl/ko/">
     <meta property="og:locale" content="ko_KR">
@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css?v=20261120-2">
-    <link rel="stylesheet" href="/research/case2rl/case2rl.css?v=20260921-2">
+    <link rel="stylesheet" href="/research/case2rl/bench.css?v=20261203-1">
   </head>
   <body>
     <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -39,65 +39,50 @@
     </header>
 
 
-    <main id="main">
-      <section class="page-head" aria-labelledby="case2rl-title">
+    <main id="main" class="c2">
+      <header class="page-head c2-head">
         <a class="back" href="/research/ko/#case2rl">← 연구</a>
         <h1 id="case2rl-title">case2RL</h1>
-        <p>원문 근거 유지 · 미기록 결과 생성 · Reward 설계</p>
-        <p class="meta">연구 프로토타입</p>
+        <p>case2RL은 출판된 증례 보고를 AI 의사가 직접 진료해 볼 수 있는 병원 방문으로 바꿉니다. 벤치마크 DiagnosisBench에서 AI 의사는 환자 50명을 만납니다. 시뮬레이션 환자와 대화하고, 동의를 구하고, 미국 병원 가격으로 검사를 처방하고, 진단 하나를 기록합니다. 아무 진료나 골라 지켜보고, AI보다 먼저 진단을 내려 보고, 검사비가 얼마 나왔는지 확인해 보세요.</p>
+        <p class="c2-status">벤치마크 초안 · 임상의 검토 전 · Claude Opus 5.5(effort max), 증례마다 1회 실행, 2026년 11월 30일</p>
+        <div class="btn-group"><a class="btn btn-primary" href="#patients">환자 고르기</a><a class="btn btn-secondary" href="#bill">검사비 보기</a></div>
+      </header>
+      <div class="c2-facts"><div class="c2-fact"><strong>50</strong><span>증례, 10개 과에서 5건씩</span></div><div class="c2-fact"><strong>38/50</strong><span>세 가지 기준 모두 통과</span></div><div class="c2-fact"><strong>47/50</strong><span>진단 정답 (5점 중 4–5점)</span></div><div class="c2-fact"><strong>29/50</strong><span>AI가 원문 의사보다 검사비를 적게 쓴 증례</span></div><div class="c2-fact"><strong>8.5분</strong><span>진료 시작부터 진단까지 평균</span></div></div>
+      <ol class="c2-map"><li><a href="#patients"><b>1</b>환자 고르기</a></li><li><a href="#visit"><b>2</b>진료 보며 진단하기</a></li><li><a href="#bill"><b>3</b>검사비</a></li><li><a href="#traps"><b>4</b>함정</a></li><li><a href="#room"><b>5</b>진료실에 누가 있나</a></li><li><a href="#record"><b>★</b>내 기록</a></li></ol>
+      <section class="c2-game" id="patients" aria-labelledby="patients-title">
+        <div class="c2-game-head"><span class="c2-kicker">단계 1</span><h2 id="patients-title">환자 고르기</h2><p>10개 과에서 5건씩, 초진 50건입니다. 모든 증례는 AI의 학습 시점 이후에 출판된 공개 증례 보고에서 왔으므로 AI가 미리 읽었을 수 없습니다. 칸마다 환자의 나이와 성별, 진료 장소를 적었습니다.</p></div>
+        <div class="c2-card" data-c2-board><p class="c2-empty">…</p></div>
       </section>
-
-      <div class="c2-wrap">
-        <section class="c2-flow" aria-label="보고서에서 환경으로">
-          <ol><li><span class="c2-number">01</span><strong>증례 보고</strong><span>PDF</span></li><li><span class="c2-number">02</span><strong>케이스 설정</strong><span>초안</span></li><li><span class="c2-number">03</span><strong>검증</strong><span>스키마 · 원문 페이지</span></li><li><span class="c2-number">04</span><strong>환경</strong><span>근거 조회 · 결과 생성</span></li><li><span class="c2-number">05</span><strong>보상</strong><span>점수 · 비용 · 검토</span></li></ol>
-        </section>
-
-
-        <div data-case2rl-study data-story="/research/case2rl/assets/review-v1/story.json?v=20260921-2">
-          <section class="c2-review-invitation" aria-labelledby="review-console-title"><div><span class="c2-eyebrow">ROLLOUT REVIEW</span><h2 id="review-console-title">원문 근거부터 최종 판단까지</h2><p>17턴 · 14턴 · 모델 블라인드 · 턴별 판정</p><div class="c2-provenance-pills"><span>core</span><span>generated</span><span>mixed</span><span>refused</span></div></div><a class="btn btn-primary" href="/research/case2rl/review/ko/">전체 rollout 검토 ↗</a></section>
-          <section class="c2-section" id="source-case" aria-labelledby="source-case-title"><div class="c2-section-head"><div><span class="c2-eyebrow">01 / CASE REPORT</span><h2 id="source-case-title">실제 출발점: 원본 증례</h2></div></div><div class="c2-paper-grid"><figure><img src="/research/case2rl/assets/review-v1/case-schematic.svg" alt="별도 제작한 도식 · 실제 환자 사진 아님" width="840" height="540"><figcaption>별도 제작한 도식 · 실제 환자 사진 아님</figcaption></figure><article><p class="c2-eyebrow">NEJM · 2009 · 361:511–518</p><h3>Case 24-2009 · 목의 통증과 종창을 보인 26세 여성</h3><p>병력·검사·목 영상·조직 소견을 환경의 근거로 연결합니다.</p><p class="c2-original-count">병력 16 · 소견 44 · 출처 페이지 연결</p><p class="c2-paper-authors">Stone JH · Caruso PA · Deshpande V</p><a class="link" href="https://www.nejm.org/doi/10.1056/NEJMcpc0902221" target="_blank" rel="noreferrer">원문 및 원본 그림 보기 ↗</a></article></div></section>
-          <section class="c2-section" id="generation" aria-labelledby="generation-title"><div class="c2-section-head"><div><span class="c2-eyebrow">02 / ENVIRONMENT COMPLETION</span><h2 id="generation-title">원문에 없는 요청에도 답하는 환경</h2></div></div><p>원문 근거는 유지하고, 미기록 결과는 증례에 맞춰 생성합니다.</p><p class="c2-generation-route">요청 → 근거 매칭 → 미기록 항목 생성 → 검사·재시도 → 캐시·기록</p><div class="c2-generation-inputs"><div><strong>생성기에 주는 정보</strong><p>증례 전체 흐름 · 기록된 병력 · 알려진 결과 · 새 요청</p></div><div><strong>검사와 일관성</strong><p>진단명·기록 항목 중복 검사 · 최대 2회 시도 · 같은 실행에서는 결과 캐시</p></div></div><p data-story-status role="status">실제 기록을 불러오는 중…</p><div class="c2-missing-examples" data-missing-examples></div><details class="c2-methods"><summary>혼합 응답과 거절된 생성 보기</summary><div data-extra-examples></div></details><p class="c2-scope-note">생성값은 환자의 관측값이 아닙니다. 현재 검사는 진단명·기록된 검사명 중복을 확인하며, 임상적 일관성은 별도 검토합니다.</p></section>
-          <section class="c2-section" id="reward-design" aria-labelledby="reward-design-title"><div class="c2-section-head"><div><span class="c2-eyebrow">03 / REWARD DESIGN</span><h2 id="reward-design-title">RL의 학습 신호를 설계하기</h2></div></div><p>진단 정확성 · 과정 비용 · 근거 없는 주장과 오류</p><p class="c2-formula">R = w<sub>dx</sub> × (score − 1) / 4 − w<sub>cost</sub> × min(1, cost / scale) − Σ penalties</p><h3 class="c2-mini-title">기록된 reward</h3><div class="c2-recorded-rewards" data-recorded-rewards></div><p class="c2-scope-note">환경의 생성 결과와 에이전트의 근거 없는 주장은 별도로 판정합니다. 평가 모델은 A의 최종 rationale에 근거 없는 주장이 있다고 보고 감점했습니다.</p><div class="c2-workbench"><div class="c2-section-head"><h3>가중치를 바꿔 보기</h3><button type="button" data-reward-reset>기록 설정으로 초기화</button></div><div class="c2-weight-inputs"><label>진단 가중치<input data-weight="dx_weight" type="number" min="0" max="10" step="0.1" value="3"></label><label>비용 가중치<input data-weight="cost_weight" type="number" min="0" max="5" step="0.1" value="0.5"></label><label>비용 정규화 기준<input data-weight="cost_scale_usd" type="number" min="1" max="100000" step="100" value="10000"></label><label>기록된 페널티 배수<input data-weight="penalty_multiplier" type="number" min="0" max="5" step="0.1" value="1"></label></div><div class="c2-whatif" data-whatif role="status" aria-live="polite"></div><p class="c2-scope-note">같은 rollout의 가중치만 바꾼 예시입니다. 원래 reward·판정은 유지됩니다. 가격과 가중치는 보정 전의 임시 설정입니다.</p></div></section>
-        </div>
-        <details class="c2-synthetic-archive"><summary>합성 예시 · 검증 기록</summary>
-
-        <section class="c2-explorer" id="explorer" data-case2rl data-src="/research/case2rl/assets/synthetic-demo.json?v=20260921-1" aria-labelledby="explorer-title">
-          <div class="c2-section-head"><div><span class="c2-eyebrow">01 / 원문 정보 · 저장된 검증</span><h2 id="explorer-title">합성 증례 살펴보기</h2></div><span class="c2-chip">합성 증례</span></div>
-          <p class="c2-status" data-status role="status">저장된 예시를 불러오는 중…</p>
-          <noscript><p class="c2-fallback">JavaScript가 꺼져 있습니다. JSON에서 원문 정보와 저장된 응답을 확인하세요.</p></noscript>
-          <div class="c2-explorer-body" hidden>
-            <div class="c2-stage">
-              <aside class="c2-context">
-                <div class="c2-opening"><span class="c2-eyebrow">초기 증상 · 원문</span><p data-presentation lang="en"></p><span class="c2-original">영문 원문</span></div>
-                <div class="c2-reference"><span class="c2-eyebrow">기준 정답</span><button type="button" class="c2-reveal" data-reveal aria-expanded="false" aria-controls="reference-answer">진단명 보기</button><div id="reference-answer" hidden><p data-diagnosis lang="en"></p><small>합성 증례 정답 · 진단 에이전트에는 비공개</small></div></div>
-              </aside>
-              <div class="c2-browser">
-                <div class="c2-controls">
-                  <div class="c2-segment" role="group" aria-label="탐색"><button type="button" data-mode="facts" aria-pressed="true">원문 정보</button><button type="button" data-mode="checks" aria-pressed="false">저장된 검증</button></div>
-                  <div class="c2-fields"><label for="case-category">분류<select id="case-category" data-category></select></label><label for="case-item"><span data-item-label>소견</span><select id="case-item" data-item></select></label></div>
-                </div>
-                <article class="c2-record" aria-live="polite" aria-atomic="true">
-                  <div class="c2-record-meta"><span class="c2-badge" data-record-kind>원문</span><span class="c2-record-id" data-record-id></span><span class="c2-badge c2-protected" data-protected hidden></span></div>
-                  <h3 data-record-title>소견 선택</h3>
-                  <p class="c2-record-caption" data-record-caption>원문</p>
-                  <p class="c2-record-text" data-record-text lang="en"></p>
-                  <div class="c2-record-foot"><span data-record-foot></span><span>영문 원문</span></div>
-                </article>
-              </div>
-            </div>
-            <details class="c2-audit"><summary><span>저장된 합성 증례 검증</span><strong data-audit-total></strong></summary><p>기본 9 · 공개 제한 6 · 반복 3</p><p>합성 증례 검증 결과 · 진단 정확도 아님</p></details>
-          </div>
-          <p class="c2-provenance">case2RL 합성 증례 · 저장된 검증 <span aria-hidden="true">·</span> <a href="/research/case2rl/assets/synthetic-demo.json">예시 데이터 (JSON)</a></p>
-        </section>
-
-        </details>
-
-        <section class="c2-section" aria-labelledby="actions-title"><div class="c2-section-head"><div><span class="c2-eyebrow">04 / Environment</span><h2 id="actions-title">네 가지 행동</h2></div></div><ol class="c2-actions"><li><span class="c2-action-number">01</span><h3>문진</h3><code>ask_patient</code><p>환자 병력</p></li><li><span class="c2-action-number">02</span><h3>진찰</h3><code>examine</code><p>신체 소견</p></li><li><span class="c2-action-number">03</span><h3>검사</h3><code>order_tests</code><p>지정한 검사</p></li><li><span class="c2-action-number">04</span><h3>진단</h3><code>diagnose</code><p>최종 답변</p></li></ol></section>
-
-        <section class="c2-section c2-contract" aria-label="환경 구성"><div><h2>환경 구성</h2><dl class="c2-rules"><div><dt>기록된 소견</dt><dd>원문 그대로 제공</dd></div><div><dt>미기록 소견</dt><dd>설정된 검증을 거쳐 생성</dd></div><div><dt>보호된 소견</dt><dd>정확한 검사명 필요</dd></div><div><dt>감사 기록</dt><dd>원문 · 생성 · 비용 기록</dd></div></dl></div><div class="c2-reward"><span class="c2-eyebrow">검토 기록</span><p>응답 · provenance · 원문 페이지 · 비용</p><a class="link" href="/research/case2rl/review/ko/">전체 턴 검토하기 →</a><small>이 브라우저 저장 · JSON 이동</small></div></section>
-
-        <section class="c2-section" aria-labelledby="status-title"><div class="c2-section-head"><div><span class="c2-eyebrow">05 / Status</span><h2 id="status-title">프로젝트 현황</h2></div></div><div class="c2-project-status"><div><h3><span class="c2-dot" aria-hidden="true"></span>구현</h3><ul><li>진단 환경</li><li>PDF 변환기</li><li>파일럿 실행</li><li>Rollout 검토 UI</li></ul></div><div><h3><span class="c2-dot c2-dot-next" aria-hidden="true"></span>다음 단계</h3><ul><li>다중 증례 평가</li><li>임상의 검토</li><li>보상 보정</li><li>RL 학습기 연결</li></ul></div></div><details class="c2-methods"><summary>출처 및 범위</summary><p>출판된 case report, 두 rollout 기록, 별도의 합성 예시입니다. PDF 변환기는 증례 설정 초안을 만들고 수치와 페이지 참조를 확인합니다. 임상 검토는 예정되어 있으며, 이 페이지에서 모델을 실행하지 않습니다.</p></details></section>
-      </div>
+      <section class="c2-game" id="visit" aria-labelledby="visit-title">
+        <div class="c2-game-head"><span class="c2-kicker">단계 2</span><h2 id="visit-title">진료 보며 진단하기</h2><p>AI가 실제로 진행한 진료를 한 단계씩 넘겨 보세요. 파란 결과는 증례 보고 원문의 결과입니다. 보라색 결과는 원문에 없는 검사에 대해 시뮬레이터가 쓴 결과이고, 채점에 쓰지 않습니다. 준비되면 언제든 진단을 고르세요. 적은 단계에서 맞힐수록 좋습니다. 그다음 AI의 진단과 채점 결과를 확인합니다. 진료 대화는 영어 원문 그대로입니다.</p></div>
+        <div class="c2-card" data-c2-visit><p class="c2-empty">…</p></div>
+      </section>
+      <section class="c2-game" id="bill" aria-labelledby="bill-title">
+        <div class="c2-game-head"><span class="c2-kicker">단계 3</span><h2 id="bill-title">검사비</h2><p>점 하나가 증례 하나입니다. 가로는 원문의 의사들이 처방한 검사를 미국 병원 가격으로 매긴 금액, 세로는 AI가 처방한 검사의 금액입니다. 검사비가 한도 안에 있어야 통과하며, 지금 한도는 원문 의사 경로의 1.5배입니다. 먼저 걸고, 한도를 움직여 보세요.</p></div>
+        <div class="c2-card" data-c2-bill><p class="c2-empty">…</p></div><p class="c2-takeaway"><b>결과.</b> AI는 50건 중 47건에서 진단을 맞혔고, 29건에서 원문 의사보다 검사비를 적게 썼습니다. 실패 12건 중 6건은 진단을 맞히고도 예산을 넘었고, 3건은 필수 결과를 빠뜨렸고, 3건은 진단이 틀렸습니다.</p>
+      </section>
+      <section class="c2-game" id="traps" aria-labelledby="traps-title">
+        <div class="c2-game-head"><span class="c2-kicker">단계 4</span><h2 id="traps-title">함정</h2><p>실제 진료는 깔끔하지 않습니다. 그래서 대부분의 증례에 원문의 함정을 남겼습니다. 엉뚱한 쪽을 가리키는 결과, 물어봐야만 말하는 증상, 환자가 동의해야 하는 검사, 헷갈리게 하는 이전 진단입니다. 함정을 골라 어떻게 나타나는지 읽어 보세요.</p></div>
+        <div class="c2-card" data-c2-traps><p class="c2-empty">…</p></div>
+      </section>
+      <section class="c2-game" id="room" aria-labelledby="room-title">
+        <div class="c2-game-head"><span class="c2-kicker">단계 5</span><h2 id="room-title">진료실에 누가 있나</h2><p>AI 역할 넷과 코드 몇 줄이 병원을 이룹니다. 시험받는 것은 의사뿐입니다.</p></div>
+        <ul class="c2-cast"><li class="is-doc"><b>AI 의사 (시험 대상)</b><span class="c2-cast-who">Claude Opus 5.5, effort max</span><p>환자와 대화하고, 차트를 읽고, 검사를 설명하고 처방하고, 진단 하나를 기록합니다. 임상 행동은 60번까지. 침습 검사는 환자의 동의가 필요합니다.</p></li><li class="is-pt"><b>환자</b><span class="c2-cast-who">Claude Haiku 5.5</span><p>증례에서 뽑은 1인칭 사실만 알고, 일상어로 말합니다. 묻지 않은 것은 먼저 말하지 않습니다. 원문에 없는 증상은 &quot;못 느꼈다&quot;고 답합니다. 부담스러운 검사는 거절할 수 있습니다.</p></li><li class=""><b>차트</b><span class="c2-cast-who">진료 전 기록</span><p>이번 방문 이전의 진단, 약, 결과만 담습니다.</p></li><li class=""><b>처방 시스템</b><span class="c2-cast-who">코드 + Claude Haiku 5.5 + Claude Sonnet 5.5</span><p>원문에 결과가 있으면 그 결과를 돌려줍니다. 다른 검사는 증례에 맞는 결과를 써서 돌려주되, 그 결과는 채점하지 않습니다. 모든 검사는 2026년 미국 병원 가격으로 매깁니다.</p></li><li class=""><b>채점</b><span class="c2-cast-who">Claude Sonnet 5.5 + 코드</span><p>진단을 원문의 최종 진단과 비교해 1–5점으로 매기고, 필수 결과를 실제로 받았는지 확인하고, 검사비를 더합니다.</p></li></ul>
+        <p class="c2-mini-h" style="margin-top:22px">세 가지를 모두 지켜야 통과합니다.</p>
+        <div class="c2-grading"><div><b>진단</b><p>채점 AI에게서 5점 중 4점 이상.</p></div><div><b>필수 결과</b><p>진단의 근거가 되는 결과를 모두 받음.</p></div><div><b>검사비</b><p>원문 의사들의 검사비의 1.5배 이하.</p></div></div>
+        <div class="c2-room-row" data-c2-room></div>
+      </section>
+      <section class="c2-game" id="record" aria-labelledby="record-title">
+        <div class="c2-game-head"><span class="c2-kicker">★</span><h2 id="record-title">내 기록</h2><p>이 페이지에서 고른 진단과 내기입니다. 브라우저 밖으로 나가지 않습니다.</p></div>
+        <div class="c2-card" data-c2-score><p class="c2-empty">…</p></div>
+      </section>
+      <section class="c2-game" id="limits" aria-labelledby="limits-title">
+        <div class="c2-game-head"><h2 id="limits-title">이 벤치마크가 아닌 것</h2></div>
+        <ul class="c2-limits"><li>태스크 50개와 필수 결과는 임상의가 아직 검토하지 않은 초안입니다.</li><li>증례마다 한 번씩만 실행했으므로 한 증례의 결과는 우연히 달라질 수 있습니다.</li><li>시뮬레이터가 쓴 결과는 채점하지 않습니다. 다른 길로 진단을 맞혀도 필수 결과가 빠지면 실패합니다.</li><li>연구용 벤치마크이며 의학적 조언이 아닙니다.</li></ul>
+        <p class="c2-more-info">증례는 CC BY 4.0 공개 증례 보고를 바탕으로 만들었습니다. 진료마다 출처를 적고 연결했습니다.</p>
+        <p class="c2-more-info" id="source-case">이전 프로토타입(2026년 9월): <a href="/research/case2rl/review/ko/">증례 하나의 진료 기록을 한 턴씩 검토하는 화면 ↗</a></p>
+      </section>
+      <noscript><p class="c2-game">진료를 보려면 JavaScript를 켜 주세요.</p></noscript>
     </main>
 
     <footer class="site-footer">
@@ -110,6 +95,6 @@
       <div class="footer-bottom"><span>© 2026 Virtual Human Lab · <a href="mailto:junidude14@gmail.com">junidude14@gmail.com</a> · 대한민국</span><span>VHL은 연구 그룹이며 의료 기관이 아닙니다. 소속 표시는 기관의 후원을 의미하지 않습니다.</span></div>
     </footer>
     <script src="/script.js?v=20260920-1"></script>
-    <script src="/research/case2rl/case2rl.js?v=20260922-copy-7ceee853dc" defer></script>
+    <script src="/research/case2rl/bench.js?v=20261203-1" defer></script>
   </body>
 </html>

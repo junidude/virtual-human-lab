@@ -18,7 +18,7 @@ Then open `http://localhost:4173`.
 - `/research/pbisc-diffusion/one-cell/` and its `/ko/` page — interactive step-by-step view of one generated cell
 - `/research/transcriptome-models/` and its `/ko/` page — five games on the Transcriptome Models manuscript: play each recipe's training game on an illustrative sample, bet on probe gains, task winners and early LogME picks, plug RNA models into a language model, and keep a scorecard
 - `/research/talk/` and `/research/talk/ko/` — TALK playground: recorded RNA-LLM answers for real cells (data from `python tools/make_talk_demo.py`)
-- `/research/case2rl/` and `/research/case2rl/ko/` — case2RL: case-report PDFs, diagnostic environments, pilot rollouts and review
+- `/research/case2rl/` and `/research/case2rl/ko/` — case2RL: DiagnosisBench, 50 recorded AI doctor visits to replay, with a diagnosis guess, the test bill and the traps
 - `/research/case2rl/review/` and its `/ko/` page — two recorded rollouts, blinded labels, turn-level review, browser snapshots and JSON import/export
 - `/papers/` and `/papers/ko/` — manuscript listings, cover images and private-copy requests by email draft
 - `/blog/` and `/blog/ko/` — signed essays on research direction
@@ -99,11 +99,15 @@ uv run --with pymupdf python tools/make_transcriptome_play.py \
   --paper manuscript.pdf --out research/transcriptome-models/play-data.json
 ```
 
-The case2RL explorer exports only the project's explicitly publishable synthetic fixture and
-saved synthetic audit samples. Refresh it with
-`uv run --with pyyaml python tools/make_case2rl_demo.py --source /path/to/case2RL`
-(add `--check` to verify source parity without writing). This does not call a model or include
-source papers, private case-derived material, candidate rollouts, or the local review backend.
+The case2RL page replays the DiagnosisBench viewer export (one HTML file with the catalogs and run
+traces). `tools/make_case2rl_bench.py` turns it into `research/case2rl/bench-v1/` and stops if a
+run's billed orders do not add up to its cost verifier, if a recorded pass or fail does not follow
+from the three checks, or if a deny-listed word (price-source hospitals, internal ids) reaches the
+output. Cases come from open-access CC BY 4.0 reports; each visit names its source.
+
+```bash
+python3 tools/make_case2rl_bench.py --viewer diagnosisbench-viewer-2026-11-30.html
+```
 
 The separate rollout reviewer contains two owner-requested recorded diagnostic runs. Its fixed,
 hash-pinned export is built with `python tools/make_case2rl_review.py --source /path/to/case2RL`.
